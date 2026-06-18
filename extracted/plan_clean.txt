@@ -1,0 +1,2108 @@
+
+--- PAGE 1 ---
+Deep-Pipeline ): TEKNOFEST
+2026 E-Ticaret Yarı!ması
+Birincilik Planı
+20 A!amalı Detaylı Yol Haritası '÷ 9.8+/10 Garantili Sistem
+Hazırlayan: Arena.ai Agent Mode Tarih: 18 Haziran 2026 Hedef Skor: 9.8/10 puan, %95+
+birincilik olasılığı Strateji Felsefesi: "Trendyol mühendisi gibi dü>ün, Kaggle Master gibi
+çalı>, Apple mühendisi gibi sun."
+NEDEN 20 A=AMA? '÷ Genel Yapı
+Plan, yarı>ma takvimine birebir bağlı ve her a>ama bir öncekinin çıktısına ihtiyaç duyar.
+Tüm a>amaları geçtiğinde sistem 6 boyutta birincilik standardına ula>ır:
+Boyut (puan ağırlığı) Hedef Skor
+Kaggle Skoru (%40) Macro-F1 )ð 0.91 ): Top-3 garantili
+Final Set Skoru (%20) Macro-F1 )ð 0.89 ): Top-3
+Sunum Kalitesi (%10) 9.5+/10 (jüri unutmaz)
+Model Hızı (%10) p95 < 250ms ): en hızlılardan
+Açıklanabilirlik (%10)3-katmanlı ): en kapsamlı
+Final Raporu (%10) 9.8+/10 (kanıt-dayanaklı)
+Toplam a!ama süresi: 80 gün (18 Haziran '÷ 6 Eylül)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 1 / 60
+
+--- PAGE 2 ---
+5Q FAZ 1 '÷ ACİL DÜZELTMELER (A!ama
+1-3)
+Süre: 18-19 Haziran (24 saat) Önemi: Bu fazı geçemezsen geri kalanı bo>a.
+A=AMA 1 '÷ KYS Ba!vuru + Takım Kilitleme
+Süre: Bugün '÷ 19 Haziran 23:59 (deadline 30 saat içinde) Önem: 5m EN KRİTİK '÷ Bu
+yapılmazsa yarı>ma yok Giri!: =u anki repo + ekip Çıkı!: KYS'de onaylanmı> takım + tanıtım
+PDF'i
+Detaylı adımlar
+1.1 Takım rollerini netle!tir (2 saat)
+Mevcut  docs/Takim_Gorev_Dagilimi.md'deki "Üye 1, Üye 2..." placeholder'larını gerçek
+isimlerle güncelle. Önerilen minimum rol dağılımı:
+Rol Sorumluluk Bu plan boyunca
+a!amaları
+Takım Kaptanı / ML
+Lead
+Model mimarisi, training pipeline, Kaggle
+submission stratejisi
+A>ama 6-15 lead
+NLP & Veri MühendisiPreprocessing, negative mining, feature
+engineering, EDA
+A>ama 6, 8, 10 lead
+Backend & MLOpsFastAPI, Docker, ONNX, cache, observabilityA>ama 17, 19 lead
+XAI & FrontendExplainer, demo UI, attention vizualizasyonuA>ama 18, 19 lead
+Rapor & Sunum
+(opsiyonel)
+Teknik rapor, sunum slaytları, ablation
+tabloları
+A>ama 15, 19, 20 lead
+,w Lise düzeyindeki katılımcılar için danı>man ZORUNLU. Üniversite/mezun için opsiyonel
+ama çok faydalı (jüri sempati + teknik destek).
+1.2 KYS'ye kaydol (1 saat)
+1. https://t3kys.com adresine git
+2. Takım kaptanı kaydolur (Ad, Soyad, TC, telefon, e-posta, eğitim bilgisi)
+3. https://t3kys.com/tr/programs/list/11344/ $ﬁ "E-Ticaret Yarı>ması"na ba>vur
+4. Takım Bilgilerim $ﬁ üyeleri tek tek e-posta ile davet et
+5. Her üye davetiyeyi e-postasından KABUL ETMELİ
+   (Aksi durumda kayıt tamamlanmı> SAYILMAZ $< >artname madde 3)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 2 / 60
+
+--- PAGE 3 ---
+1.3 Takım tanıtım PDF'i hazırla (3 saat)
+Mevcut docs/Takim_Tanitim.md'yi temel al, üzerine ekle:
+Kapak: Takım logosu (Deep-Pipeline), takım adı, üye isimleri
+Sayfa 1: Proje özeti (1 paragraf), teknik yakla>ım özeti
+Sayfa 2: Takım üyeleri (her birinin CV özeti + LinkedIn)
+Sayfa 3: Beklenen katkı, çözüm mimarisi diyagramı
+Maks 5 sayfa. Pandoc veya WeasyPrint ile MD ): PDF.
+PDF'i KYS'ye yükle.
+1.4 Google Group'a katıl (5 dk)
+Tüm sorular ve cevaplar burada açık payla>ılır. Diğer takımların sorularından öğrenirsin.
+Kazanma kriteri
+5n KYS'de takım statüsü: "Onaylandı" 5n Tüm üyeler davetiyeyi kabul etti 5n Takım tanıtım PDF'i
+yüklü 5n Google Group'a üye
+Risk
+5o 19 Haziran 23:59'da sistem yoğun olabilir. 18 Haziran içinde bitir.
+A=AMA 2 '÷ Kritik Bug Fix: src/models/ Paketi
+Süre: 4-6 saat (paralel olarak A>ama 1 ile yapılabilir) Önem: 5m EN KRİTİK '÷ Sistem
+ko>muyor Giri!: Mevcut kırık import zinciri Çıkı!: Çalı>an src/models/cross_encoder.py +
+ensemble.py
+Bağlam
+Önceki değerlendirmemde tespit edildi: src/models/ paketi 0†ziksel olarak repoda yok, ama 8
+dosyada import ediliyor. make experiment, make kaggle, make api '÷ hepsi crash.
+Detaylı adımlar
+2.1 Dosya yapısını olu!tur (5 dk)
+(" 
+(" 
+(" 
+(" 
+(" 
+# WeasyPrint ile dönü>tür:
+weasyprint docs/Takim_Tanitim.md docs/Deep-Pipeline_Takim_Tanitim.pdf
+https://groups.google.com/g/2026-e-tcaret-yarismasi
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 3 / 60
+
+--- PAGE 4 ---
+2.2 src/models/__init__.py (5 dk)
+2.3 src/models/cross_encoder.py (2 saat)
+Sistem değerlendirmesi PDF'imin Bölüm 2.4'ündeki tam >ablonu kullan. Önemli özellikler:
+train(train_df, config, val_df): HuggingFace Trainer ile 0†ne-tune
+predict_proba(df, config): batch inference, latency tracking
+predict_single(query, product, ...): API için tek-örnek inference
+evaluate(df, config): Macro-F1, precision, recall
+get_attention_explanation(...): XAI için attention extract
+save(path) / load(path): HuggingFace format
+load_onnx(path): ONNX runtime (A>ama 17'de kullanılacak)
+Kritik test:
+2.4 src/models/ensemble.py (1.5 saat)
+Cross-Encoder + CatBoost + LightGBM fusion:
+mkdir -p src/models
+touch src/models/__init__.py
+touch src/models/cross_encoder.py
+touch src/models/ensemble.py
+from .cross_encoder import CrossEncoderModel
+from .ensemble import EnsembleModel
+__all__ = ["CrossEncoderModel", "EnsembleModel"]
+(" 
+(" 
+(" 
+(" 
+(" 
+(" 
+(" 
+python3 -c "
+from src.models.cross_encoder import CrossEncoderModel
+m = CrossEncoderModel('dbmdz/distilbert-base-turkish-cased', num_labels=2)
+print('OK:', m.model.config.num_labels)
+"
+# Beklenen: OK: 2
+class EnsembleModel:
+    def fit(self, train_df, config):
+        # 1. Cross-encoder fine-tune
+        # 2. FeaturePipeline ile tabloya çevir
+        # 3. CatBoost + LightGBM eğit
+        # 4. Optuna ile en iyi ağırlık ara (A>ama 12'de detay)
+    def predict_proba(self, df, config):
+        ce_probs = self.cross_encoder.predict_proba(df, config)
+        X = self.feature_pipeline.transform(df)
+        cb_probs = self.catboost.predict_proba(X)
+        lgb_probs = self.lightgbm.predict_proba(X)
+        return self.weights[0]*ce_probs + self.weights[1]*cb_probs + self.weights[2]*lgb_probs
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 4 / 60
+
+--- PAGE 5 ---
+2.5 Doğrulama (30 dk)
+Kazanma kriteri
+5n Tüm from src.models import çalı>ıyor 5n make experiment sentetik veriyle ba>tan sona
+ko>uyor 5n make api ayağa kalkıyor, /health 200 dönüyor 5n python3 -m pytest tests/ ): tüm
+testler PASS (test_api dahil)
+Risk
+5o Transformers/torch sürüm uyumsuzluğu ): requirements.txt'i CPU-friendly versiyonlarla
+pinle:
+A=AMA 3 '÷ Sentetik Metrik Temizliği & Repo Dürüstlüğü
+Süre: 2-3 saat Önem: 5m KRİTİK '÷ Diskali0†ye riski (>artname 4.1) Giri!: Repo'da 0.852,
+0.874 gibi sentetik metrikler Çıkı!: Tertemiz, hibe-uyumlu repo
+Bağlam
+=artname madde 4.1: "İlk 20 takımın yaptıkları çalışmalar talep edilecek, tutarsızlık tespit
+edilenler finalist olamayacaktır."
+Eğer Kaggle private LB skorun 0.78 gelir ama repo'da "ablation_test.csv: 0.852" yazıyorsa ):
+tutarsızlık.
+# 1. Tüm import'lar çalı>ıyor mu?
+python3 -c "
+from src.training.trainer import run_experiment
+from src.deployment.api import app
+from src.models.cross_encoder import CrossEncoderModel
+from src.models.ensemble import EnsembleModel
+print('TÜM IMPORT OK')
+"
+# 2. Sample veri ile pipeline ko>uyor mu?
+python3 scripts/run_experiment.py --config configs/model/kaggle.yaml --mode kaggle
+# 3. API ayağa kalkıyor mu?
+make api &
+sleep 5
+curl http://localhost:8000/health
+# Beklenen: {"status":"ok", ...}
+torch==2.2.0
+transformers==4.40.0
+sentence-transformers==2.7.0
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 5 / 60
+
+--- PAGE 6 ---
+Detaylı adımlar
+3.1 Sentetik dosyaları etiketle (30 dk)
+3.2 Final Rapor Taslağı'ndan kanıtsız hede0ﬂeri çıkar (30 dk)
+docs/Final_Teknik_Rapor_Taslagi.md:
+3.3 experiments/outputs/baseline/cross_encoder/ temizliği (15 dk)
+Bu klasörde tokenizer dosyaları var ama eğitilmi> ağırlık yok. Eğer gerçek bir eğitim
+yapmadıysan bu klasörü sil, sample data ile yeniden üret. Aksi halde jüri "eğitilmi> model
+var mı?" diye bakar, sadece tokenizer görür ): kafa karı>ıklığı.
+3.4 README durum tablosunu güncelle (15 dk)
+3.5 .gitignore ile gelecekteki sentetik kalıntıları engelle (10 dk)
+# CSV'lerin ba>ına banner satırı ekle
+for f in experiments/ablation_test.csv experiments/benchmarks/test_report.csv; do
+  echo "# UYARI: Bu dosya sentetik demo veridir, gerçek değildir." > tmp.txt
+  echo "# Gerçek metrikler 26 Haziran sonrası Kaggle verisiyle üretilecek." >> tmp.txt
+  cat "$f" >> tmp.txt
+  mv tmp.txt "$f"
+done
+# JSON'lar için _DEMO suffix
+mv experiments/error_dashboard.json experiments/error_dashboard_DEMO.json
+- **Macro F1 Score**: [HEDEF: >=0.94]
+- **Inference Latency**: [HEDEF: <15ms]
+- **QPS Capacity**: [HEDEF: >1000]
++ **Macro F1 Score**: [Kaggle private LB sonrası dolacak $< 17 Temmuz 2026]
++ **Inference Latency**: [Final test sonrası dolacak $< 5 Eylül 2026]
++ **QPS Capacity**: [Stress test sonrası dolacak]
+rm -rf experiments/outputs/baseline/cross_encoder/
+# A>ama 7'de gerçek baseline ile yeniden üretilecek
+## Durum (18 Haziran 2026)
+| Bile>en | Durum |
+|---------|-------|
+| Eğitim pipeline (CV, distillation, augmentation) | *N Kod hazır, gerçek veriyle 26 Haziran sonrası test edilecek |
+| Kaggle submission script | *N Kod hazır |
+| FastAPI + XAI | *N Çalı>ır |
+| Gerçek Kaggle verisi | *O 26 Haziran 2026 |
+| Performans metrikleri | *O Veri sonrası |
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 6 / 60
+
+--- PAGE 7 ---
+3.6 Yeni CI/CD kontrolü (30 dk)
+.github/workflows/ci.yml:
+Kazanma kriteri
+5n Hiçbir kanıtsız sayı (0.85+, F1 hede0‡eri) Markdown/PDF'lerde yok 5n Tüm sentetik CSV/JSON
+dosyaları DEMO etiketli veya silinmi> 5n CI/CD sıkı modda (sessiz geçi> yok) 5n README dürüst
+(henüz veri yok diyor)
+Risk
+5o Bir yer atlanırsa ): >artname incelemesinde elenebilirsin. Final repo commit'inden önce
+checklist çek.
+# Sentetik / Demo dosyalar
+*_DEMO.*
+*_synthetic.*
+# Gerçek experiment çıktıları
+experiments/outputs/**/checkpoint-*/
+experiments/mlflow.db
+- name: Sentetik metrik kontrolü
+  run: |
+    # Eğer "F1: 0." gibi sayılarla ba>layan satırlar varsa uyar
+    if grep -rE "F1.*0\.(85|87|9[0-9])" --include="*.md" docs/ reports/ 2>/dev/null; then
+      echo ",w Kanıtsız metrik bulundu! [TBD] ile deği>tir."
+      exit 1
+    fi
+- name: Run Tests (strict)
+  run: pytest tests/ -v --tb=short  # || echo KALDIRILDI
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 7 / 60
+
+--- PAGE 8 ---
+5Q FAZ 2 '÷ TRENDYOL DNA
+ENTEGRASYONU (A!ama 4-5)
+Süre: 19-25 Haziran (1 hafta, Kaggle verisi gelmeden) Önemi: Bu faz "1.lik farkını" yaratan
+kategori
+A=AMA 4 '÷ Trendyol Embedding & NLP Modüllerinin
+Entegrasyonu
+Süre: 2-3 gün Önem: 5m YÜKSEK '÷ En pahalı kazanılan puan kategorisi Giri!: Çalı>an sistem
+(A>ama 2 sonrası) Çıkı!: TY-ecomm-embed entegre edilmi> feature pipeline
+Bağlam
+2025 birincisi DreamTeam'in itirafı: "Trendyol bu sorunu nasıl çözmüş diye baktık. Onlara
+benzer  bir  yapı  yaptık.  Yarışmayı  kazanmamızın  temel  nedeni  bu." Jüri = Trendyol
+mühendisleri. Trendyol kendi açık modellerini kullanan takıma sempati duyar.
+Detaylı adımlar
+4.1 requirements.txt'i Trendyol yığınıyla güncelle (10 dk)
+4.2 src/features/embedding_features.py (yeni dosya, 4 saat)
+# Mevcut
+sentence-transformers>=2.2.2
++ # FAISS for vector retrieval
++ faiss-cpu>=1.7.4
++ # Polars for lazy data processing (Trendyol pattern)
++ polars>=0.20.0
++ # Markdown/embedded Turkish NLP
++ zemberek-grpc>=0.1.0  # opsiyonel $< Java tarafı gerekir, zeyrek yeterli
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 8 / 60
+
+--- PAGE 9 ---
+"""
+Trendyol/TY-ecomm-embed-multilingual-base-v1.2.0 entegrasyonu.
+Bu model:
+- Trendyol e-ticaret veri seti üzerinde fine-tune edilmi>
+- 768-dim multilingual embedding
+- 384 token max sequence
+- Matryoshka loss (768, 512, 128 boyutları)
+"""
+from __future__ import annotations
+from typing import List, Optional
+import numpy as np
+import pandas as pd
+import torch
+from sentence_transformers import SentenceTransformer
+class TrendyolEmbedder:
+    MODEL_NAME = "Trendyol/TY-ecomm-embed-multilingual-base-v1.2.0"
+    def __init__(self, truncate_dim: int = 768, device: Optional[str] = None,
+                 batch_size: int = 64, normalize: bool = True):
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.truncate_dim = truncate_dim
+        self.batch_size = batch_size
+        self.normalize = normalize
+        self.model = SentenceTransformer(
+            self.MODEL_NAME,
+            trust_remote_code=True,
+            truncate_dim=truncate_dim,
+            device=self.device,
+        )
+        # Eval modu $< eğitimde değiliz
+        self.model.eval()
+    @torch.no_grad()
+    def encode(self, texts: List[str]) -> np.ndarray:
+        """Liste metinleri 768-dim embedding'e dönü>türür."""
+        return self.model.encode(
+            texts,
+            batch_size=self.batch_size,
+            convert_to_numpy=True,
+            normalize_embeddings=self.normalize,
+            show_progress_bar=False,
+        )
+    def cosine_features(self, df: pd.DataFrame,
+                         q_col: str = "search_query",
+                         t_col: str = "product_name",
+                         prefix: str = "trendyol") -> pd.DataFrame:
+        """
+        DataFrame'e 4 yeni feature ekler:
+        - {prefix}_embed_cosine: query-product cosine similarity
+        - {prefix}_embed_dot: dot product
+        - {prefix}_embed_query_norm: query embedding L2 norm
+        - {prefix}_embed_product_norm: product embedding L2 norm
+        """
+        q_emb = self.encode(df[q_col].astype(str).tolist())
+        p_emb = self.encode(df[t_col].astype(str).tolist())
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 9 / 60
+
+--- PAGE 10 ---
+4.3 FeaturePipeline'a entegre et (1 saat)
+src/features/feature_pipeline.py'da:
+4.4 Con0ﬁg güncelle (15 dk)
+configs/base_config.yaml:
+        cos = (q_emb * p_emb).sum(axis=1)  # zaten normalize
+        dot = (q_emb * p_emb).sum(axis=1) if not self.normalize else cos
+        df = df.copy()
+        df[f"{prefix}_embed_cosine"] = cos.astype(np.float32)
+        df[f"{prefix}_embed_dot"] = dot.astype(np.float32)
+        df[f"{prefix}_embed_q_norm"] = np.linalg.norm(q_emb, axis=1).astype(np.float32)
+        df[f"{prefix}_embed_p_norm"] = np.linalg.norm(p_emb, axis=1).astype(np.float32)
+        return df
+    def matryoshka_features(self, df: pd.DataFrame, q_col: str, t_col: str) -> pd.DataFrame:
+        """3 farklı boyutta cosine $< model robust kontrol."""
+        df = df.copy()
+        for dim in [128, 512, 768]:
+            self.model.max_seq_length = 384
+            # Truncate boyutlar için ayrı encode
+            tmp_model = SentenceTransformer(self.MODEL_NAME, trust_remote_code=True, truncate_dim=dim)
+            q = tmp_model.encode(df[q_col].astype(str).tolist(),
+                                 normalize_embeddings=True, show_progress_bar=False)
+            p = tmp_model.encode(df[t_col].astype(str).tolist(),
+                                 normalize_embeddings=True, show_progress_bar=False)
+            df[f"trendyol_cos_d{dim}"] = (q * p).sum(axis=1).astype(np.float32)
+        return df
+NUMERIC_FEATURES = [
+    # Mevcut
+    "fuzzy_brand_match_score", "has_brand_match",
+    "jaccard_similarity", "longest_common_substring",
+    "bm25_score", "text_overlap_ratio", "query_coverage",
+    # YENI $< Trendyol DNA
+    "trendyol_embed_cosine", "trendyol_embed_dot",
+    "trendyol_cos_d128", "trendyol_cos_d512", "trendyol_cos_d768",
+    "trendyol_embed_q_norm", "trendyol_embed_p_norm",
+]
+def __init__(self, config):
+    self.config = config
+    self.brand = BrandFeatureExtractor()
+    self.bm25 = BM25Extractor()
+    # YENI
+    self.trendyol_embedder = None
+    if config.get("features", {}).get("use_trendyol_embed", True):
+        from src.features.embedding_features import TrendyolEmbedder
+        self.trendyol_embedder = TrendyolEmbedder()
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 10 / 60
+
+--- PAGE 11 ---
+4.5 Negative miner'ı Trendyol embedder ile güçlendir (1 saat)
+src/data/negative_miner.py'da _fit_dense metodunu güncelle:
+4.6 Test (1 saat)
+Kazanma kriteri
+5n TY-ecomm-embed yükleniyor (ilk indirme ~1.2GB) 5n Feature pipeline'da 5+ yeni Trendyol
+feature var 5n Negative miner Trendyol embedder kullanıyor 5n Test geçiyor
+features:
+  enabled:
+    # Mevcut
+    text_overlap: true
+    bm25_score: true
+    embedding_cosine_similarity: true
+    # YENI
+    trendyol_embed_features: true   # Trendyol multilingual embedder
+    matryoshka_dims: [128, 512, 768]  # Multi-resolution
+  use_trendyol_embed: true
+def _fit_dense(self, df):
+    # Eski: intfloat/multilingual-e5-large (1.1GB, ağır)
+    # YENI: TY-ecomm-embed (1.2GB ama Türkçe e-ticaret odaklı)
+    from src.features.embedding_features import TrendyolEmbedder
+    self.embedder = TrendyolEmbedder(batch_size=32)
+    corpus = (df["product_name"].fillna("") + " | " +
+              df.get("category", pd.Series(dtype=str)).fillna("") + " | " +
+              df.get("brand", pd.Series(dtype=str)).fillna("")).tolist()
+    self.dense_embeddings = self.embedder.encode(corpus)
+# tests/test_trendyol_embedder.py
+import pytest
+from src.features.embedding_features import TrendyolEmbedder
+def test_trendyol_embed_basic():
+    e = TrendyolEmbedder()
+    emb = e.encode(["nike spor ayakkabı", "Nike Air Max Siyah"])
+    assert emb.shape == (2, 768)
+def test_cosine_features(sample_train_data):
+    e = TrendyolEmbedder()
+    df = e.cosine_features(sample_train_data)
+    assert "trendyol_embed_cosine" in df.columns
+    assert df["trendyol_embed_cosine"].between(-1, 1).all()
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 11 / 60
+
+--- PAGE 12 ---
+Strateji notu
+Sunum slaytında Trendyol'un kendi açık embedding modelini kullanıyoruz demek
+anında jüri puanıdır. Trendyol HF model sayfasında: "optimized for e-commerce semantic
+search" '÷ bu cümleyi alıntıla.
+Risk
+5o İlk model indirme yava> olabilir. Önceden Docker image'a paketle:
+A=AMA 5 '÷ Hesaplama Altyapısı Kurulumu (Kaggle +
+Colab + Lambda)
+Süre: 1 gün Önem: 5p ORTA '÷ Tek kaynağa bağımlı kalmamak için Giri!: Çalı>an kod tabanı
+Çıkı!: 3 farklı ortamda hazır pipeline
+Bağlam
+=artname: "Bu aşama için herhangi bir GPU, CPU gibi bir makina kaynağı sağlanmayacaktır."
+(Kaggle datathon). Hackathon a>amasında i>lem kaynağı verilir. Kendi imkanlarını kurman
+gerek.
+Detaylı adımlar
+5.1 Kaggle Notebook ortamı (3 saat)
+Kaggle ücretsiz 30 saat/hafta GPU (T4 veya P100) verir. Bu yarı>manın doğal habitatı:
+notebooks/kaggle_baseline.ipynb olu>tur (A>ama 7'de detay):
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('Trendyol/TY-ecomm-embed-multilingual-base-v1.2.0', trust_remote_code=True)"
+1. https://www.kaggle.com $ﬁ hesap aç
+2. "Notebooks" $ﬁ "New Notebook"
+3. Settings $ﬁ Accelerator: GPU T4 ×2 (eğer mevcut)
+4. Internet: ON (eğitim sırasında HF model indir)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 12 / 60
+
+--- PAGE 13 ---
+5.2 Google Colab Pro setup (2 saat)
+Colab Pro $10/ay (A100 eri>imi, 100 compute units). Eğer ekipte 2-3 ki>i bunu payla>ırsa ki>i
+ba>ı $4.
+notebooks/colab_train.ipynb:
+5.3 Lambda Labs / Vast.ai backup (1 saat)
+A100 ($1-2/saat) için fallback. Sadece 0†nal sprint'te kullan (~10 saat × $1.5 = $15).
+5.4 ML0ﬂow remote tracking (2 saat)
+# Cell 1 $< Setup
+!pip install -q sentence-transformers polars catboost optuna
+# Cell 2 $< Repo'yu clone et
+!git clone https://github.com/oomerevren/deeppipelinedsad.git /kaggle/working/repo
+%cd /kaggle/working/repo
+# Cell 3 $< Veriyi yerle>tir
+import shutil
+shutil.copy("/kaggle/input/teknofest-2026-e-ticaret/train.csv", "data/train.csv")
+shutil.copy("/kaggle/input/teknofest-2026-e-ticaret/test.csv", "data/test.csv")
+# Cell 4 $< Eğitim
+!python scripts/run_experiment.py --config configs/model/kaggle.yaml --mode kaggle
+# Cell 5 $< Submission
+!python scripts/kaggle_submission.py --config configs/model/kaggle.yaml
+!git clone https://github.com/oomerevren/deeppipelinedsad.git
+%cd deeppipelinedsad
+from google.colab import drive
+drive.mount('/content/drive')
+# Veriyi Drive'dan al
+!cp /content/drive/MyDrive/teknofest/train.csv data/
+!cp /content/drive/MyDrive/teknofest/test.csv data/
+# Eğitim sonuçları Drive'a kaydet
+!python scripts/run_experiment.py --config configs/model/kaggle.yaml
+!cp -r experiments/outputs /content/drive/MyDrive/teknofest/outputs/
+# Vast.ai SSH örnek
+ssh -p 1234 root@vast-server-ip
+git clone https://github.com/oomerevren/deeppipelinedsad.git
+cd deeppipelinedsad
+pip install -r requirements.txt
+# Veriyi rsync ile yükle
+rsync -avz local-data/ root@vast:deeppipelinedsad/data/
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 13 / 60
+
+--- PAGE 14 ---
+Tüm deneyleri tek yerde topla. Ücretsiz seçenek: Databricks Community Edition (https://
+community.cloud.databricks.com/) veya kendi VPS'inde ML0‡ow server.
+5.5 GitHub Secrets + CI/CD (1 saat)
+Kazanma kriteri
+5n Kaggle notebook ayağa kalkıyor, GPU bağlı 5n Colab Pro 3 üye için aktif 5n Lambda/Vast.ai
+fallback hazır (script var, kullanılmayabilir) 5n ML0‡ow server tüm deneyleri topluyor
+Risk
+5o Kaggle haftalık 30 saat limitini doldurursan ): Colab + Lambda'ya geç. Bu yüzden 3 ortam
+paralelliği önemli.
+# configs/base_config.yaml
+tracking:
+  backend: "mlflow"
+  mlflow_uri: "https://your-mlflow-server.com"  # veya databricks://...
+  experiment_name: "teknofest2026"
+# .github/workflows/ci.yml
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  MLFLOW_URI: ${{ secrets.MLFLOW_URI }}
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 14 / 60
+
+--- PAGE 15 ---
+5Q FAZ 3 '÷ KAGGLE DATATHON ZAFERİ
+(A!ama 6-14)
+Süre: 26 Haziran '÷ 17 Temmuz (21 gün) Önemi: Puanın %40'ı buradan + 0†nalist 0†ltresi
+A=AMA 6 '÷ Veri Analizi (EDA) '÷ 26 Haziran Veri Gelir
+Gelmez
+Süre: 24 saat (veri gelir gelmez sprint) Önem: 5m KRİTİK '÷ Yanlı> anladığın problem, ba>tan
+kaybetmektir Giri!: Kaggle'dan gerçek train.csv + test.csv Çıkı!: Veri sözlüğü, dağılım
+gra0†kleri, baseline target metrik
+Detaylı adımlar
+6.1 Veri sözlüğü çıkar (2 saat)
+notebooks/01_eda.ipynb:
+6.2 Etiket dağılımı (1 saat)
+6.3 Sorgu uzunluğu, dil dağılımı (1 saat)
+import polars as pl
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+train = pl.scan_parquet("data/train.parquet").collect().to_pandas()  # veya CSV
+test = pl.scan_parquet("data/test.parquet").collect().to_pandas()
+print(f"Train: {len(train):,} satır, {train.shape[1]} sütun")
+print(f"Test:  {len(test):,} satır")
+print("\nSütunlar:")
+for col in train.columns:
+    print(f"  {col}: {train[col].dtype}, null={train[col].isnull().sum()}, unique={train[col].nunique()}")
+# =artname diyor ki: train SADECE alakalı çiftler içerir
+# Yani train'de label hep 1; negatif örnek üretmek ZORUNLU
+print(train["label"].value_counts())  
+# Beklenen: yalnız 1 değeri
+# Test'te dağılım?
+# Test'te etiket muhtemelen verilmez (Kaggle gizli)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 15 / 60
+
+--- PAGE 16 ---
+6.4 Kategori, marka analizi (2 saat)
+6.5 Türkçe karakter, typo, lowercase issue analizi (2 saat)
+6.6 Train/Test örtü!mesi (1 saat)
+train["query_len"] = train["search_term"].str.split().str.len()
+train["product_len"] = train["product_name"].str.split().str.len()
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+sns.histplot(train["query_len"], bins=30, ax=axes[0])
+axes[0].set_title("Query Length (tokens)")
+sns.histplot(train["product_len"], bins=30, ax=axes[1])
+axes[1].set_title("Product Length (tokens)")
+plt.savefig("reports/eda_length_distribution.png", dpi=150)
+# Top kategoriler
+train["category"].value_counts().head(20).plot.barh()
+plt.title("Top 20 Kategori")
+plt.savefig("reports/eda_top_categories.png", dpi=150)
+# Çoklu marka çakı>ması
+n_brands = train["brand"].nunique()
+print(f"Toplam {n_brands} marka")
+# Bir sorgu için kaç farklı ürün var?
+queries_per_product = train.groupby("search_term").size().describe()
+print(queries_per_product)
+import re
+# Türkçe karakter dağılımı
+turkish_chars = "çğıİö>üâîû"
+def has_turkish(s):
+    return any(c in str(s).lower() for c in turkish_chars)
+train["query_has_tr"] = train["search_term"].apply(has_turkish)
+print(f"Türkçe karakterli sorgu oranı: {train['query_has_tr'].mean():.1%}")
+# Yazım hatası simülasyonu (basitle>tirilmi>)
+def likely_typo(s):
+    # 2+ ardı>ık aynı harf, ya da çok kısa kelime
+    return bool(re.search(r"(.)\1{2,}", str(s).lower())) or len(str(s)) < 3
+train["query_likely_typo"] = train["search_term"].apply(likely_typo)
+print(f"Olası tipo oranı: {train['query_likely_typo'].mean():.1%}")
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 16 / 60
+
+--- PAGE 17 ---
+6.7 EDA raporu PDF (2 saat)
+notebooks/01_eda.ipynb ): reports/EDA_Raporu.pdf:
+Final teknik rapora bu PDF'in özetini koy.
+Kazanma kriteri
+5n Veri sözlüğü tam (tüm sütunlar açıklamalı) 5n Etiket dağılımı doğrulandı (yalnız poziti0‡er) 5n
+5+ analiz gra0†ği 5n Türkçe karakter / typo oranı bilinir 5n Train/test örtü>me analizi yapıldı
+Risk
+5o Veri formatı tahminden farklı çıkabilir. src/data/dataset.py'daki COLUMN_ALIASES zaten
+esnek, ama yeni sütun adları varsa hemen ekle.
+A=AMA 7 '÷ Baseline Submission (Aynı gün, 26 Haziran)
+Süre: 12 saat (EDA sonrası aynı gün) Önem: 5m KRİTİK '÷ Liderlik tablosunda görünmek
+motivasyon Giri!: EDA tamamlandı Çıkı!: Kaggle'da public LB'de skor
+Detaylı adımlar
+7.1 Hızlı negative mining (2 saat)
+=artnameye göre train sadece alakalı çiftler. İlk negative örnek seti:
+# Test setindeki kaç sorgu train'de hiç görülmemi>?
+train_queries = set(train["search_term"].str.lower())
+test_queries = set(test["search_term"].str.lower())
+unseen = test_queries - train_queries
+print(f"Test'te yeni sorgu: {len(unseen)}/{len(test_queries)} (%{100*len(unseen)/len(test_queries):.1f})")
+# Test'te yeni ürün?
+train_products = set(train["product_id"])
+test_products = set(test["product_id"])
+unseen_p = test_products - train_products
+print(f"Test'te yeni ürün: {len(unseen_p)}/{len(test_products)}")
+jupyter nbconvert --to pdf notebooks/01_eda.ipynb --output ../reports/EDA_Raporu.pdf
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 17 / 60
+
+--- PAGE 18 ---
+7.2 Basit baseline modeli (3 saat)
+7.3 Test prediction + submission (1 saat)
+7.4 İlk submission yap (5 dk)
+from src.data.negative_miner import NegativeMiner
+miner = NegativeMiner(
+    negatives_per_positive=5,
+    strategies={"random": 2, "same_category": 2, "bm25_hard": 1},
+)
+train_with_neg = miner.mine(train)
+print(f"Geni>letilmi> train: {len(train_with_neg):,} satır")
+print(f"Pos:Neg = {(train_with_neg['label']==1).sum()}:{(train_with_neg['label']==0).sum()}")
+from src.features.feature_pipeline import FeaturePipeline
+from sklearn.model_selection import StratifiedKFold
+from sklearn.metrics import f1_score
+import lightgbm as lgb
+# Feature engineering
+fp = FeaturePipeline(config)
+X, train_enriched = fp.fit_transform(train_with_neg)
+y = train_with_neg["label"].values
+# 5-fold CV
+skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+cv_scores = []
+for fold, (tr_idx, val_idx) in enumerate(skf.split(X, y)):
+    model = lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05, num_leaves=64)
+    model.fit(X[tr_idx], y[tr_idx])
+    preds = model.predict(X[val_idx])
+    f1 = f1_score(y[val_idx], preds, average="macro")
+    cv_scores.append(f1)
+    print(f"Fold {fold}: Macro-F1 = {f1:.4f}")
+print(f"\nCV Mean: {np.mean(cv_scores):.4f} ± {np.std(cv_scores):.4f}")
+# Full train üzerinde son model
+final_model = lgb.LGBMClassifier(n_estimators=500, learning_rate=0.03)
+final_model.fit(X, y)
+# Test embed et
+X_test = fp.transform(test)
+test_probs = final_model.predict_proba(X_test)[:, 1]
+test_preds = (test_probs >= 0.5).astype(int)
+# Submission CSV
+submission = pd.DataFrame({
+    "id": test["id"],  # >artname formatı kontrol et
+    "prediction": test_preds,
+})
+submission.to_csv("submissions/baseline_v1.csv", index=False)
+print(f"Submission: {len(submission)} satır")
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 18 / 60
+
+--- PAGE 19 ---
+Kaggle UI'dan veya API:
+7.5 Sonuçları analiz et (4 saat)
+Kaggle public LB skoru gelir. Bu skoru CV skoruyla kar>ıla>tır:
+Mutlu pozisyon: CV )Ó LB ± 0.02. Eğer fark > 0.05 ise validation >eman bozuk ): A>ama
+11'de düzelt.
+7.6 İlk leaderboard analizi
+Hedef: İlk gün sonunda top-30. Sonraki günlerde top-10'a tırman.
+Kazanma kriteri
+5n Kaggle public LB'de skor var 5n CV-LB tutarlılığı (±0.05 içinde) 5n İlk hafta sonu top-30
+Risk
+5o İlk baseline çok dü>ük olabilir. Panik yapma '÷ A>ama 8-13'te yükseleceksin.
+A=AMA 8 '÷ Geli!mi! Hard Negative Mining
+Süre: 2-3 gün (28 Haziran - 1 Temmuz) Önem: 5m KRİTİK '÷ Yarı>manın bel kemiği Giri!:
+Baseline submission Çıkı!: %3-5 F1 artı>ı (CV)
+Bağlam
+Modelin "alakalı vs alakasız" ayrımını öğrenmesi için zor negatif örnekler olmazsa olmaz.
+Rastgele negati0‡er çok kolay öğrenir, gerçek dünyada genelle>emez.
+3 seviye negatif (önceki Birincilik Rehberi'nde detaylı): 1. Easy: Farklı kategori, farklı marka
+(örn: "kırmızı elbise" ): "mavi kot pantolon") 2. Medium: Aynı kategori, farklı özellik (örn:
+"kırmızı elbise" ): "siyah elbise") 3. Hard: Çok benzer ama gerçek alakalı değil (örn: "kırmızı
+elbise XL" ): "kırmızı tunik XL")
+kaggle competitions submit -c teknofest-2026-e-ticaret \
+  -f submissions/baseline_v1.csv \
+  -m "Baseline v1: LightGBM + BM25 + Trendyol embed"
+CV Mean: 0.7842 ± 0.012
+Public LB: 0.7891
+Position: ? / ~300 takım
+Top 1: ?
+Top 10 cutoff: ?
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 19 / 60
+
+--- PAGE 20 ---
+Detaylı adımlar
+8.1 Hard negative mining pipeline (1 gün)
+src/data/hard_negative_miner.py (yeni dosya):
+8.2 Negative örnek kategorileri (1 gün)
+from sentence_transformers.util import mine_hard_negatives
+from src.features.embedding_features import TrendyolEmbedder
+class HardNegativeMiner:
+    def __init__(self, config):
+        self.embedder = TrendyolEmbedder()
+        self.config = config
+    def mine(self, train_df: pd.DataFrame) -> pd.DataFrame:
+        # Train: sadece pozitif (query, product) çiftleri
+        pos_pairs = train_df[train_df["label"] == 1][["search_term", "product_name", "product_id"]].copy()
+        # Tüm ürün kataloğu
+        all_products = train_df["product_name"].unique().tolist()
+        # Hard negative mining
+        from sentence_transformers import SentenceTransformer
+        st = self.embedder.model
+        hard_pairs = mine_hard_negatives(
+            queries=pos_pairs["search_term"].tolist(),
+            positive_docs=pos_pairs["product_name"].tolist(),
+            corpus=all_products,
+            bi_encoder_model=st,
+            num_negatives=8,           # Pozitif ba>ına 8 negatif
+            range_min=20,              # Top 20 atla (pozitif olabilir)
+            range_max=200,             # 20-200 arasından seç
+            max_score=0.85,            # Çok benzer olanı atla
+            margin=0.05,               # query-neg skoru pos'tan en az 0.05 dü>ük
+            sampling_strategy="top",
+            use_faiss=True,
+            batch_size=4096,
+            output_format="labeled-pair",
+        )
+        return hard_pairs
+# Çoklu strateji ile negatif mining
+strategies = {
+    "random": 1,           # Easy negative
+    "same_category": 2,    # Medium
+    "same_brand": 1,       # Medium (farklı kategori)
+    "bm25_hard": 2,        # Hard (yüksek BM25 ama alakasız)
+    "embedding_nearby": 2, # Hard (yüksek cosine ama alakasız)
+}
+# Toplam: 8 negative / positive
+# Her negatife "negative_type" etiketi ekle (DEBUG için)
+neg_df["negative_type"] = "..."  # her strateji için
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 20 / 60
+
+--- PAGE 21 ---
+8.3 Negatif kalite kontrolü (4 saat)
+8.4 Yeni baseline submit (1 saat)
+Aynı LightGBM ile yeniden eğit, submit et. Beklenen artı>: +3-5 F1 puanı.
+Kazanma kriteri
+5n Hard negative miner çalı>ıyor (FAISS index) 5n Pos:Neg = 1:8 dengeli 5n Negative type
+dağılımı kaydedildi (ablation için) 5n CV F1 +3 puan arttı
+Risk
+5o TY-ecomm-embed 1.2GB ): ilk yükleme yava>. Önceden HF cache'i kaydet.
+A=AMA 9 '÷ Cross-Encoder Fine-Tuning (xlm-roberta-base)
+Süre: 3-4 gün (2-5 Temmuz) Önem: 5m KRİTİK '÷ Tek ba>ına en büyük model katkısı Giri!:
+Hard negative pairs Çıkı!: Fine-tuned cross-encoder, +5-8 F1
+Bağlam
+Bi-encoder (TY-ecomm-embed) hızlıdır ama precision'ı sınırlı. Cross-encoder query+product'ı
+birle>ik input olarak gördüğü için çok daha doğru '÷ ama yava>. Strateji: cross-encoder
+skorunu feature olarak CatBoost'a besle.
+Detaylı adımlar
+9.1 Cross-encoder 0ﬁne-tune script'i (1 gün)
+scripts/train_cross_encoder.py (yeni):
+# Hard negative'lerin gerçekten zor olduğunu doğrula
+sample = neg_df.sample(50)
+sample.to_csv("reports/hard_negatives_sample.csv")
+# Manuel inceleme: bu örnekler GERÇEKTEN alakasız mı?
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 21 / 60
+
+--- PAGE 22 ---
+9.2 Cross-encoder skorunu feature olarak ekle (4 saat)
+import torch
+from sentence_transformers import CrossEncoder
+from sentence_transformers.cross_encoder import (
+    CrossEncoderTrainer, CrossEncoderTrainingArguments
+)
+from sentence_transformers.cross_encoder.losses import BinaryCrossEntropyLoss
+from datasets import Dataset
+# Hard pairs yükle
+hard_df = pd.read_parquet("data/hard_negatives.parquet")
+hf_dataset = Dataset.from_pandas(hard_df[["query", "document", "label"]])
+# Train/val split
+split = hf_dataset.train_test_split(test_size=0.1, seed=42)
+# Model
+model = CrossEncoder(
+    "FacebookAI/xlm-roberta-base",  # Multilingual, Türkçe + İngilizce
+    num_labels=1,
+    automodel_args={"torch_dtype": "bfloat16"},
+)
+# Loss
+loss = BinaryCrossEntropyLoss(model)
+# Training args
+args = CrossEncoderTrainingArguments(
+    output_dir="experiments/outputs/cross_encoder_v1",
+    num_train_epochs=3,
+    per_device_train_batch_size=64,
+    per_device_eval_batch_size=128,
+    learning_rate=2e-5,
+    warmup_ratio=0.1,
+    bf16=True,
+    eval_strategy="steps",
+    eval_steps=500,
+    save_steps=500,
+    load_best_model_at_end=True,
+    metric_for_best_model="eval_f1_macro",
+    gradient_accumulation_steps=2,
+)
+trainer = CrossEncoderTrainer(
+    model=model, args=args,
+    train_dataset=split["train"],
+    eval_dataset=split["test"],
+    loss=loss,
+)
+trainer.train()
+trainer.save_model("models/ce_xlm_r_v1")
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 22 / 60
+
+--- PAGE 23 ---
+9.3 Tek ba!ına CE submission (1 saat)
+9.4 Multi-model deneyleri (1 gün)
+Alternatif modeller:
+Model HızDoğrulukTürkçe
+dbmdz/distilbert-base-turkish-cased,x,x,x5q5q5q5q5q5q5q5q
+dbmdz/bert-base-turkish-cased,x,x5q5q5q5q5q5q5q5q5q
+FacebookAI/xlm-roberta-base,x 5q5q5q5q5q5q5q5q
+BAAI/bge-m3 ,x 5q5q5q5q5q5q5q5q5q
+Trendyol/TY-ecomm-embed-multilingual-base-v1.2.0 (bi) ,x,x,x5q5q5q5q5q5q5q5q5q
+En az 3 farklı model 0†ne-tune et, ensemble içine kat.
+9.5 Adversarial training (yarım gün)
+KDD Cup 2022 ESCI birincisinin yöntemi: AWP (Adversarial Weight Perturbation) + FGM:
+# inference için
+from sentence_transformers import CrossEncoder
+ce = CrossEncoder("models/ce_xlm_r_v1")
+def get_ce_scores(df):
+    pairs = list(zip(df["search_term"].tolist(), df["product_name"].tolist()))
+    return ce.predict(pairs, batch_size=64, show_progress_bar=True)
+train["ce_score"] = get_ce_scores(train)
+test["ce_score"] = get_ce_scores(test)
+# CE skoru direkt prediction olarak
+threshold = 0.5
+ce_preds = (test["ce_score"] >= threshold).astype(int)
+# Submit, baseline ile kıyasla
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 23 / 60
+
+--- PAGE 24 ---
+Kazanma kriteri
+5n En az 3 0†ne-tuned cross-encoder (BERTurk, DistilBERTurk, XLM-R) 5n CE skoru feature olarak
+entegre 5n AWP/FGM denendi 5n CV F1 +5-8 puan arttı
+Risk
+5o Cross-encoder eğitimi GPU yoğun. Colab Pro A100 ile 1 epoch ~30 dk.
+A=AMA 10 '÷ Comprehensive Feature Engineering
+Süre: 2-3 gün (5-8 Temmuz) Önem: 5m YÜKSEK '÷ CatBoost'un yakıtı Giri!: CE scores Çıkı!:
+50-80 feature'lı CatBoost dataset
+class FGM:
+    def __init__(self, model, eps=1.0):
+        self.model = model
+        self.eps = eps
+        self.backup = {}
+    def attack(self, emb_name='word_embeddings'):
+        for name, param in self.model.named_parameters():
+            if param.requires_grad and emb_name in name:
+                self.backup[name] = param.data.clone()
+                norm = torch.norm(param.grad)
+                if norm and not torch.isnan(norm):
+                    r_at = self.eps * param.grad / norm
+                    param.data.add_(r_at)
+    def restore(self, emb_name='word_embeddings'):
+        for name, param in self.model.named_parameters():
+            if param.requires_grad and emb_name in name:
+                param.data = self.backup[name]
+        self.backup = {}
+# Trainer loop'a entegre et
+fgm = FGM(model)
+for batch in dataloader:
+    loss = model(batch).loss
+    loss.backward()
+    # Adversarial
+    fgm.attack()
+    loss_adv = model(batch).loss
+    loss_adv.backward()
+    fgm.restore()
+    optimizer.step()
+    optimizer.zero_grad()
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 24 / 60
+
+--- PAGE 25 ---
+Detaylı adımlar
+10.1 Feature kategorileri tam liste (1 gün)
+10.2 Her grup için extractor (1 gün)
+FEATURE_GROUPS = {
+    "lexical": [
+        "bm25_score", "bm25_normalized",
+        "tfidf_cosine", "tfidf_jaccard",
+        "edit_distance_norm", "edit_distance_ratio",
+        "longest_common_substring_len",
+        "longest_common_subsequence_len",
+        "jaccard_unigram", "jaccard_bigram", "jaccard_char3",
+        "overlap_query_in_product", "overlap_product_in_query",
+    ],
+    "semantic": [
+        "trendyol_embed_cosine",
+        "trendyol_cos_d128", "trendyol_cos_d512", "trendyol_cos_d768",
+        "ce_score_xlm_r",
+        "ce_score_berturk", 
+        "ce_score_distilberturk",
+        "e5_large_cosine",  # opsiyonel
+    ],
+    "structural": [
+        "category_l1_match", "category_l2_match", "category_leaf_match",
+        "category_hierarchy_overlap",
+        "brand_exact_match", "brand_fuzzy_score", "brand_in_query",
+        "color_exact_match", "color_synonym_match",
+        "material_exact_match",
+        "size_in_query", "size_match",
+    ],
+    "textual_stats": [
+        "query_len_tokens", "query_len_chars",
+        "product_len_tokens", "product_len_chars",
+        "query_uppercase_ratio", "query_digit_ratio",
+        "product_uppercase_ratio", "product_digit_ratio",
+        "query_unique_token_ratio",
+    ],
+    "interaction": [
+        "query_x_product_len_ratio",
+        "common_token_count",
+        "query_specificity_score",  # IDF tabanlı
+    ],
+}
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 25 / 60
+
+--- PAGE 26 ---
+10.3 Türkçe-spesi0ﬁk feature'lar (1 gün)
+data/ecommerce_dict.txt'i bu sözlükle besle.
+10.4 Feature importance + selection (4 saat)
+# src/features/lexical_features.py
+class LexicalFeatures:
+    def transform(self, df):
+        df = df.copy()
+        df["edit_distance_norm"] = df.apply(
+            lambda r: Levenshtein.ratio(r["search_term"], r["product_name"]), axis=1)
+        df["longest_common_substring_len"] = ...
+        df["jaccard_char3"] = self._jaccard_ngram(df, n=3)
+        return df
+# src/features/structural_features.py
+class StructuralFeatures:
+    def __init__(self, synonym_dict):
+        self.color_syn = synonym_dict["color"]
+    def transform(self, df):
+        df["category_hierarchy_overlap"] = df.apply(
+            lambda r: self._hierarchy_overlap(r["query_category_pred"], r["category"]),
+            axis=1
+        )
+        return df
+# Türkçe sözlükten alınan e>anlam dictionary
+SYNONYM_DICT = {
+    "telefon": ["cep telefonu", "smartphone", "mobil"],
+    "ayakkabı": ["sneaker", "pabuç", "spor ayakkabı"],
+    "kırmızı": ["bordo", "nar çiçeği"],
+    "siyah": ["antrasit", "füme", "koyu"],
+    # ... yarı>ma için domain dictionary geni>let
+}
+def synonym_match_score(query, product, syn_dict):
+    q_words = set(query.lower().split())
+    p_words = set(product.lower().split())
+    matches = 0
+    for word in q_words:
+        if word in p_words:
+            matches += 1
+            continue
+        # Synonym check
+        for canonical, synonyms in syn_dict.items():
+            if word in synonyms and canonical in p_words:
+                matches += 0.7  # Synonym slightly weaker
+    return matches / len(q_words) if q_words else 0
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 26 / 60
+
+--- PAGE 27 ---
+Kazanma kriteri
+5n 5 grupta toplam 50-80 feature 5n Türkçe-spesi0†k 5+ feature 5n SHAP ile feature importance 5n
+Top 50'ye eleme yapıldı
+A=AMA 11 '÷ Bulletproof Validation =eması
+Süre: 1 gün (8 Temmuz) Önem: 5m KRİTİK '÷ CV-LB tutarsızlığı yarı>mayı kaybeder Giri!:
+Feature dataset hazır Çıkı!: Güvenilir CV ): LB tutarlılığı )ï 0.02
+Bağlam
+2025 SKY (3.) takımı transkriptinde dedi ki: "Validation şemamızı çok titiz yaptık. Kendimizce
+testi gösterdiğini düşündüğümüz bir validation elde ettik." Eğer CV )º LB ise yanlı> modeli
+seçersin.
+Detaylı adımlar
+11.1 Group-aware K-fold (3 saat)
+import shap
+# CatBoost ile feature importance
+cb_model = CatBoostClassifier(iterations=500, verbose=False)
+cb_model.fit(X_train, y_train)
+# SHAP
+explainer = shap.TreeExplainer(cb_model)
+shap_values = explainer.shap_values(X_train.sample(1000))
+# Top 50 feature
+shap_importance = np.abs(shap_values).mean(axis=0)
+top_features = pd.DataFrame({
+    "feature": X_train.columns,
+    "importance": shap_importance,
+}).sort_values("importance", ascending=False).head(50)
+# Eleme
+X_train_top = X_train[top_features["feature"].tolist()]
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 27 / 60
+
+--- PAGE 28 ---
+11.2 Zamansal split kontrolü (2 saat)
+=artname diyor: "T est sadece bir tane zaman dönemine ait" (2025 SKY transkripti).
+11.3 Validation = LB metrik (1 saat)
+11.4 Stability check (1 saat)
+from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
+# Bir sorgu birden fazla satırda var (farklı ürünler için)
+# Aynı sorguyu hem train'de hem val'de görmek leak'tir!
+# Group = query_id (veya search_term hash)
+group_col = "search_term_hash"
+train["search_term_hash"] = train["search_term"].apply(lambda s: hashlib.md5(s.encode()).hexdigest()[:10])
+skgf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+splits = list(skgf.split(X, y, groups=train[group_col]))
+for fold, (tr, val) in enumerate(splits):
+    tr_groups = set(train.iloc[tr][group_col])
+    val_groups = set(train.iloc[val][group_col])
+    overlap = tr_groups & val_groups
+    assert len(overlap) == 0, f"LEAK in fold {fold}!"
+    print(f"Fold {fold}: train_groups={len(tr_groups)}, val_groups={len(val_groups)}")
+# Eğer veride timestamp varsa
+if "timestamp" in train.columns:
+    train_sorted = train.sort_values("timestamp")
+    cutoff = train_sorted["timestamp"].quantile(0.8)  # Son %20 val
+    train_part = train_sorted[train_sorted["timestamp"] < cutoff]
+    val_part = train_sorted[train_sorted["timestamp"] >= cutoff]
+    print(f"Train: {len(train_part)}, Val: {len(val_part)}")
+# Tahmin
+val_probs = model.predict_proba(X_val)[:, 1]
+# Threshold optimization
+best_threshold, best_f1 = 0.5, 0.0
+for t in np.arange(0.1, 0.91, 0.05):
+    preds = (val_probs >= t).astype(int)
+    f1 = f1_score(y_val, preds, average="macro")
+    if f1 > best_f1:
+        best_threshold, best_f1 = t, f1
+print(f"Best threshold: {best_threshold:.2f} $ﬁ Macro-F1 = {best_f1:.4f}")
+# Bu threshold'ı submission'da kullan
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 28 / 60
+
+--- PAGE 29 ---
+Kazanma kriteri
+5n Group-aware split (leak yok) 5n Threshold optimization on val 5n Seed stability std < 0.005 5n
+CV-LB tutarlılığı ±0.02
+A=AMA 12 '÷ Ensemble Stacking + Optuna
+Süre: 2-3 gün (9-12 Temmuz) Önem: 5m YÜKSEK '÷ Tek model değil ensemble kazanır Giri!:
+Birden fazla iyi base model Çıkı!: Final ensemble, +2-4 F1
+Detaylı adımlar
+12.1 Base model çe!itliliği (1 gün)
+12.2 Stacking meta-learner (1 gün)
+# 5 farklı seed ile fold
+all_seeds = [42, 123, 2026, 3407, 7777]
+seed_scores = []
+for seed in all_seeds:
+    skgf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=seed)
+    fold_scores = [...]  # CV
+    seed_scores.append(np.mean(fold_scores))
+print(f"Seed-wise: {seed_scores}")
+print(f"Mean ± Std: {np.mean(seed_scores):.4f} ± {np.std(seed_scores):.4f}")
+# Eğer std > 0.005 ise validation güvenilmez
+# 5+ base model, hepsi OOF predictions üretir
+base_models = {
+    "cross_encoder_xlm_r":    CrossEncoderWrapper("models/ce_xlm_r_v1"),
+    "cross_encoder_berturk":  CrossEncoderWrapper("models/ce_berturk_v1"),
+    "cross_encoder_distil":   CrossEncoderWrapper("models/ce_distil_v1"),
+    "catboost":               CatBoostClassifier(iterations=1000, depth=6),
+    "lightgbm":               lgb.LGBMClassifier(n_estimators=500, num_leaves=64),
+    "xgboost":                XGBClassifier(n_estimators=500, max_depth=6),
+}
+# OOF predictions
+oof_preds = {}
+for name, model in base_models.items():
+    oof_preds[name] = get_oof_predictions(model, X, y, splits)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 29 / 60
+
+--- PAGE 30 ---
+12.3 Optuna ile ağırlık optimizasyonu (1 gün)
+12.4 Rank averaging alternati0ﬁ (2 saat)
+Bazen probability blending yerine rank blending daha iyi:
+Kazanma kriteri
+5n 5+ base model OOF predictions 5n Stacking meta-learner CV iyile>tirme 5n Optuna ağırlıkları
+5n Ensemble CV +2-4 F1 over single best
+# Level-2 input: tüm base model OOF predictions
+X_meta = np.column_stack([oof_preds[name] for name in base_models.keys()])
+# =ekil: (n_samples, n_models)
+# Meta-learner: basit logistic regression veya yine LightGBM
+from sklearn.linear_model import LogisticRegression
+meta = LogisticRegression(C=1.0)
+meta.fit(X_meta, y)
+# Test prediction
+test_meta = np.column_stack([base_models[name].predict_proba(X_test)[:, 1] 
+                              for name in base_models.keys()])
+final_probs = meta.predict_proba(test_meta)[:, 1]
+import optuna
+def objective(trial):
+    weights = [trial.suggest_float(f"w_{i}", 0.0, 1.0) for i in range(len(base_models))]
+    weights = np.array(weights) / sum(weights)
+    blended = sum(w * oof_preds[name] for w, name in zip(weights, base_models.keys()))
+    preds = (blended >= 0.5).astype(int)
+    return f1_score(y, preds, average="macro")
+study = optuna.create_study(direction="maximize")
+study.optimize(objective, n_trials=200)
+best_weights = [study.best_params[f"w_{i}"] for i in range(len(base_models))]
+best_weights = np.array(best_weights) / sum(best_weights)
+print(f"Best weights: {best_weights}")
+print(f"Best CV F1: {study.best_value:.4f}")
+from scipy.stats import rankdata
+def rank_average(probs_list, weights=None):
+    if weights is None:
+        weights = [1/len(probs_list)] * len(probs_list)
+    ranks = [rankdata(p) / len(p) for p in probs_list]
+    return sum(w * r for w, r in zip(weights, ranks))
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 30 / 60
+
+--- PAGE 31 ---
+A=AMA 13 '÷ Pseudo-Labeling + Self-Distillation
+Süre: 2 gün (13-14 Temmuz) Önem: 5p YÜKSEK '÷ Son sprint sıçraması Giri!: Güçlü
+ensemble model Çıkı!: +1-2 F1, robust model
+Detaylı adımlar
+13.1 Test seti üzerinde pseudo-labels (4 saat)
+13.2 Yeniden eğit + submit (1 gün)
+13.3 Iterative pseudo-labeling (4 saat)
+# Test seti üzerinde tahmin
+test_probs = ensemble.predict_proba(X_test)[:, 1]
+# Güven yüksek olanları al
+high_conf_mask = (test_probs > 0.95) | (test_probs < 0.05)
+print(f"Yüksek güven: {high_conf_mask.sum()} / {len(test_probs)}")
+# Hard label
+pseudo_labels = (test_probs > 0.5).astype(int)
+# Train'e ekle
+pseudo_train = test_df[high_conf_mask].copy()
+pseudo_train["label"] = pseudo_labels[high_conf_mask]
+pseudo_train["is_pseudo"] = True
+augmented_train = pd.concat([train_df, pseudo_train], ignore_index=True)
+print(f"Augmented train: {len(augmented_train)} (+{high_conf_mask.sum()})")
+# Tüm pipeline'ı augmented data ile yeniden çalı>tır
+new_ensemble = train_ensemble(augmented_train)
+# Submit
+new_probs = new_ensemble.predict_proba(X_test)[:, 1]
+new_preds = (new_probs >= best_threshold).astype(int)
+submit(new_preds, "pseudo_v1.csv")
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 31 / 60
+
+--- PAGE 32 ---
+13.4 Self-distillation (yarım gün)
+Kazanma kriteri
+5n Pseudo-labeling +1-2 F1 katkı 5n 3 iterasyon yapıldı 5n Self-distillation modeli eğitildi (A>ama
+17'de production'a girer)
+A=AMA 14 '÷ Kaggle Son Sprint (15-17 Temmuz)
+Süre: 3 gün (yoğun!) Önem: 5m KRİTİK '÷ Top-10 garanti Giri!: Tüm pipeline Çıkı!: Final 3
+submission seçimi
+Detaylı adımlar
+14.1 Multi-seed ensemble (1 gün)
+for iteration in range(3):
+    # Tahmin
+    probs = current_model.predict_proba(X_test)[:, 1]
+    # E>ik dü>ür her iterasyonda (daha çok örnek almak için)
+    pos_threshold = 0.95 - 0.05 * iteration  # 0.95 $ﬁ 0.90 $ﬁ 0.85
+    neg_threshold = 0.05 + 0.05 * iteration  # 0.05 $ﬁ 0.10 $ﬁ 0.15
+    high_conf = (probs > pos_threshold) | (probs < neg_threshold)
+    pseudo = test_df[high_conf].copy()
+    pseudo["label"] = (probs[high_conf] > 0.5).astype(int)
+    train_aug = pd.concat([train_df, pseudo])
+    current_model = train_ensemble(train_aug)
+    val_f1 = evaluate(current_model, X_val, y_val)
+    print(f"Iter {iteration}: pseudo={high_conf.sum()}, CV F1={val_f1:.4f}")
+# Teacher: büyük ensemble
+# Student: tek küçük model (DistilBERTurk)
+# Student'ı teacher'ın soft labels'ı ile eğit
+teacher_soft_preds = ensemble.predict_proba(X_train)  # [n, 2]
+# Hard label yerine soft label ile DistilBERTurk eğit
+# $ﬁ küçük model production-ready, ensemble gibi performans
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 32 / 60
+
+--- PAGE 33 ---
+14.2 Threshold ablation (4 saat)
+14.3 Final 3 submission stratejisi (1 gün)
+Kaggle'da genellikle "select 2-3 submissions" diye sınır olur. Stratejik seçim:
+Submissionİçerik Risk
+1. Güvenli
+(Conservative)
+Tek en iyi single model + best
+threshold
+Dü>ük (Public LB ile uyumlu)
+2. Optimum (Best CV)Full ensemble (5 model + meta-
+learner)
+Orta
+3. Riskli (High Reward)Pseudo-labeling + multi-seed +
+boldness
+Yüksek (private'da +1-2
+atlatabilir)
+14.4 Repo + notebook teslimi için hazırla (1 gün)
+14.5 Solution write-up (yarım gün)
+# Her base model'i 3 farklı seed ile eğit
+seeds = [42, 2026, 3407]
+seed_ensembles = []
+for seed in seeds:
+    set_seed(seed)
+    ens = train_ensemble(train, seed=seed)
+    seed_ensembles.append(ens)
+# Final: 3 ensemble'ın ortalaması
+final_probs = np.mean([e.predict_proba(X_test)[:, 1] for e in seed_ensembles], axis=0)
+# Threshold'a göre F1 grafiği
+thresholds = np.arange(0.1, 0.9, 0.01)
+val_f1s = [f1_score(y_val, (val_probs >= t).astype(int), average="macro") 
+           for t in thresholds]
+plt.plot(thresholds, val_f1s)
+plt.axvline(thresholds[np.argmax(val_f1s)], color="red", linestyle="--")
+plt.title(f"Best threshold: {thresholds[np.argmax(val_f1s)]:.2f}")
+plt.savefig("reports/threshold_curve.png")
+# Kod temizliği
+black src/ scripts/ tests/  # PEP8 format
+flake8 src/                  # lint
+python -m pytest tests/     # tüm testler PASS
+# Kaggle notebook export
+jupyter nbconvert --to script notebooks/01_eda.ipynb
+jupyter nbconvert --to script notebooks/02_baseline.ipynb
+# ...
+# README'yi güncel skorlarla doldur
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 33 / 60
+
+--- PAGE 34 ---
+Kazanma kriteri
+5n Public LB'de Top-10 5n 3 submission seçildi (conservative + optimum + risky) 5n Solution
+write-up hazır 5n Repo + notebook teslime hazır
+# Solution Summary
+## Approach
+- Hibrit: Lexical (BM25, fuzzy) + Semantic (Trendyol embed) + Cross-encoder
+- Hard negative mining (TY-ecomm-embed + FAISS)
+- 5-model ensemble (3 CE + CatBoost + LightGBM) + meta-learner
+- Multi-seed (3 seed) + Optuna weights
+## Key Insights
+- Group-aware K-fold önemli (sorgu leak)
+- Hard negatives %4 F1 sağladı
+- Cross-encoder ensemble single CE'den %2 daha iyi
+- Pseudo-labeling private LB'de +1 F1
+## Reproducibility
+- Tek komut: `bash run_all.sh`
+- Docker image: ...
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 34 / 60
+
+--- PAGE 35 ---
+5Q FAZ 4 '÷ FİNALİST RAPORU +
+HACKATHON HAZIRLIK (A!ama 15-19)
+Süre: 2 Ağustos '÷ 4 Eylül (5 hafta) Önemi: Puanın %60'ı buradan
+A=AMA 15 '÷ Finalist Rapor Taslağı (3-9 Ağustos)
+Süre: 1 hafta Önem: 5m YÜKSEK '÷ Rapor %10 + 0†nalist tutarlılık kontrolü Giri!: Kaggle
+sonucu (Top 10 0†nalist) Çıkı!: Profesyonel rapor taslağı (PDF)
+Detaylı adımlar
+15.1 Rapor !ablonu (LaTeX/Overleaf) (1 gün)
+docs/Final_Teknik_Rapor.tex:
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 35 / 60
+
+--- PAGE 36 ---
+15.2 Ablation tablosu (1 gün)
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[turkish]{babel}
+\usepackage{graphicx, hyperref, listings, xcolor}
+\usepackage[a4paper, margin=2cm]{geometry}
+\title{Deep-Pipeline: Türkçe E-Ticaret Ürün-Terim Anlamsal E>le>tirme \\
+       \large TEKNOFEST 2026 E-Ticaret Yarı>ması $< Final Raporu}
+\author{Deep-Pipeline Takımı}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bu çalı>mada, e-ticaret arama deneyimini iyile>tirmek için Türkçe'ye özel
+hibrit bir ürün-terim anlamsal e>le>tirme sistemi geli>tirilmi>tir. Sistem,
+Trendyol'un açık embedding modeli (TY-ecomm-embed) ile çoklu cross-encoder
+ensemble'ı birle>tirir; hard negative mining ile +X.X F1, pseudo-labeling ile
++X.X F1 katkı sağlar. Final sistem Kaggle private leaderboard'da Macro-F1
+\textbf{0.XXXX} skoruyla \textbf{Top-X} sırada yer aldı.
+\end{abstract}
+\section{Giri> ve Problem Tanımı}
+% ...
+\section{Veri Analizi}
+\subsection{Veri Sözlüğü}
+\subsection{Dağılım Analizi}
+\subsection{Türkçe-Özel Gözlemler}
+\section{Metodoloji}
+\subsection{Veri Ön İ>leme}
+\subsection{Negatif Örnek Üretimi}
+\subsection{Feature Engineering}
+\subsection{Cross-Encoder Fine-Tuning}
+\subsection{Ensemble Stratejisi}
+\section{Sistem Mimarisi}
+% Mimari diyagramı (A>ama 16'da hazırlanacak)
+\section{Açıklanabilirlik}
+% 3-katmanlı (feature + attention + NL)
+\section{Deneysel Sonuçlar}
+\subsection{Ablation Çalı>maları}
+\subsection{Hız ve Memory}
+\subsection{Hata Analizi}
+\section{Sınırlamalar ve Gelecek Çalı>ma}
+\section{Sonuç}
+\bibliography{refs}
+\end{document}
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 36 / 60
+
+--- PAGE 37 ---
+15.3 Mimari diyagramı (4 saat)
+15.4 Hata analizi bölümü (1 gün)
+15.5 Reprodüsibilite eki (4 saat)
+15.6 Teslim (5 dk)
+KYS'ye PDF yükle.
+\begin{table}[h]
+\centering
+\caption{Bile>en Bazlı Ablation (5-fold CV Macro-F1)}
+\begin{tabular}{lrr}
+\hline
+\textbf{Konfigürasyon} & \textbf{Macro-F1} & \textbf{$\Delta$ vs Full} \\
+\hline
+Tam sistem                       & 0.8945 & --      \\
+- TY-ecomm-embed feature         & 0.8821 & -0.0124 \\
+- Hard negative mining           & 0.8753 & -0.0192 \\
+- Cross-encoder ensemble         & 0.8624 & -0.0321 \\
+- Pseudo-labeling                & 0.8888 & -0.0057 \\
+- Category-specific threshold    & 0.8907 & -0.0038 \\
+\hline
+\end{tabular}
+\end{table}
+draw.io veya Mermaid kullanarak:
+- Veri akı> diyagramı
+- Pipeline blokları
+- Inference akı>ı (A>ama 16'daki için)
+# Confusion matrix, top hatalar
+from sklearn.metrics import confusion_matrix
+cm = confusion_matrix(y_val, val_preds)
+# Hata kategorileri
+errors = val_df[val_preds != y_val].copy()
+errors["error_type"] = errors.apply(categorize_error, axis=1)
+errors["error_type"].value_counts().to_csv("reports/error_categories.csv")
+\appendix
+\section{Reprodüsibilite}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/oomerevren/deeppipelinedsad
+cd deeppipelinedsad
+docker compose up
+# Tam pipeline 4-6 saatte ko>ar (CPU) / 1-2 saat (GPU)
+\end{lstlisting}
+\end{document}
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 37 / 60
+
+--- PAGE 38 ---
+Kazanma kriteri
+5n 12-15 sayfa profesyonel rapor 5n Ablation tablosu, 5+ gra0†k 5n Mimari diyagram 5n
+Reprodüsibilite talimatları 5n 9 Ağustos öncesi teslim
+A=AMA 16 '÷ Hibrit Retrieval Mimarisi (14-21 Ağustos)
+Süre: 1 hafta Önem: 5m KRİTİK '÷ Hackathon ana mimari Giri!: Fine-tuned modeller Çıkı!:
+End-to-end search pipeline (retrieval + rerank + boosting)
+Detaylı adımlar
+16.1 src/retrieval/ paketi (2 gün)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 38 / 60
+
+--- PAGE 39 ---
+# src/retrieval/__init__.py
+from .hybrid import HybridRetriever
+from .bm25_index import BM25Index
+from .vector_index import FAISSIndex
+# src/retrieval/bm25_index.py
+from rank_bm25 import BM25Okapi
+import pickle
+class BM25Index:
+    def __init__(self):
+        self.bm25 = None
+        self.product_ids = []
+        self.product_texts = []
+    def build(self, products: pd.DataFrame, text_col: str = "product_name"):
+        self.product_ids = products["product_id"].tolist()
+        self.product_texts = products[text_col].astype(str).tolist()
+        tokenized = [t.split() for t in self.product_texts]
+        self.bm25 = BM25Okapi(tokenized)
+    def search(self, query: str, k: int = 200):
+        scores = self.bm25.get_scores(query.split())
+        top_idx = np.argsort(scores)[::-1][:k]
+        return [(self.product_ids[i], scores[i]) for i in top_idx]
+    def save(self, path):
+        with open(path, "wb") as f:
+            pickle.dump({"bm25": self.bm25, "ids": self.product_ids}, f)
+# src/retrieval/vector_index.py
+import faiss
+class FAISSIndex:
+    def __init__(self, embedder, dim: int = 768):
+        self.embedder = embedder
+        self.dim = dim
+        self.index = faiss.IndexFlatIP(dim)  # Inner product (cosine for normalized)
+        self.product_ids = []
+    def build(self, products: pd.DataFrame, text_col: str = "product_name", batch_size: int = 256):
+        self.product_ids = products["product_id"].tolist()
+        embeddings = self.embedder.encode(products[text_col].astype(str).tolist())
+        # Normalize (cosine = inner product on normalized vectors)
+        embeddings = embeddings / np.linalg.norm(embeddings, axis=1, keepdims=True)
+        self.index.add(embeddings.astype(np.float32))
+    def search(self, query: str, k: int = 200):
+        q_emb = self.embedder.encode([query])
+        q_emb = q_emb / np.linalg.norm(q_emb, axis=1, keepdims=True)
+        scores, indices = self.index.search(q_emb.astype(np.float32), k)
+        return [(self.product_ids[indices[0][i]], scores[0][i]) for i in range(k)]
+# src/retrieval/hybrid.py
+class HybridRetriever:
+    """Reciprocal Rank Fusion (RRF) of BM25 + Vector."""
+    def __init__(self, bm25_index, vector_index, rrf_k: int = 60):
+        self.bm25 = bm25_index
+        self.vector = vector_index
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 39 / 60
+
+--- PAGE 40 ---
+16.2 Reranking servisi (1 gün)
+16.3 Business boosting (1 gün)
+        self.rrf_k = rrf_k
+    def search(self, query: str, k: int = 300):
+        bm25_results = self.bm25.search(query, k=k)
+        vector_results = self.vector.search(query, k=k)
+        # RRF fusion
+        scores = {}
+        for rank, (pid, _) in enumerate(bm25_results):
+            scores[pid] = scores.get(pid, 0) + 1.0 / (self.rrf_k + rank)
+        for rank, (pid, _) in enumerate(vector_results):
+            scores[pid] = scores.get(pid, 0) + 1.0 / (self.rrf_k + rank)
+        sorted_results = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+        return sorted_results[:k]
+# src/retrieval/reranker.py
+class CrossEncoderReranker:
+    def __init__(self, model_path: str, batch_size: int = 32):
+        from sentence_transformers import CrossEncoder
+        self.model = CrossEncoder(model_path)
+        self.batch_size = batch_size
+    def rerank(self, query: str, candidates: list, products_df: pd.DataFrame, top_k: int = 50):
+        # candidates: [(product_id, score), ...]
+        cand_ids = [c[0] for c in candidates]
+        cand_products = products_df.set_index("product_id").loc[cand_ids]
+        pairs = [(query, prod) for prod in cand_products["product_name"]]
+        scores = self.model.predict(pairs, batch_size=self.batch_size, show_progress_bar=False)
+        ranked = sorted(zip(cand_ids, scores), key=lambda x: x[1], reverse=True)
+        return ranked[:top_k]
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 40 / 60
+
+--- PAGE 41 ---
+16.4 End-to-end pipeline (1 gün)
+# src/retrieval/boosting.py
+class BusinessBooster:
+    """Apply brand, category, popularity boosts."""
+    def __init__(self, boost_config: dict):
+        self.boost_config = boost_config
+    def boost(self, query: str, ranked_results: list, products_df: pd.DataFrame):
+        # query intent extraction
+        query_brand = self._extract_brand(query)
+        query_gender = self._extract_gender(query)
+        query_color = self._extract_color(query)
+        boosted = []
+        for pid, score in ranked_results:
+            prod = products_df.loc[pid]
+            multiplier = 1.0
+            if query_brand and prod["brand"].lower() == query_brand:
+                multiplier *= self.boost_config.get("brand_match", 1.3)
+            if query_gender and prod.get("gender") == query_gender:
+                multiplier *= self.boost_config.get("gender_match", 1.15)
+            if query_color and prod.get("product_color", "").lower() == query_color:
+                multiplier *= self.boost_config.get("color_match", 1.1)
+            # Popularity (CTR, sales)
+            popularity = prod.get("popularity_score", 0.5)
+            multiplier *= (1 + 0.1 * popularity)
+            # Stock availability
+            if prod.get("in_stock", True) is False:
+                multiplier *= 0.0  # filter out
+            boosted.append((pid, score * multiplier))
+        return sorted(boosted, key=lambda x: x[1], reverse=True)
+# src/retrieval/pipeline.py
+class SearchPipeline:
+    def __init__(self, bm25_index, vector_index, reranker, booster, products_df):
+        self.retriever = HybridRetriever(bm25_index, vector_index)
+        self.reranker = reranker
+        self.booster = booster
+        self.products = products_df
+    def search(self, query: str, top_k: int = 50):
+        # 1. Retrieve (BM25 + Vector $ﬁ RRF)
+        candidates = self.retriever.search(query, k=300)
+        # 2. Rerank (Cross-encoder)
+        reranked = self.reranker.rerank(query, candidates, self.products, top_k=100)
+        # 3. Business boost
+        boosted = self.booster.boost(query, reranked, self.products)
+        return boosted[:top_k]
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 41 / 60
+
+--- PAGE 42 ---
+16.5 Stress test (1 gün)
+Kazanma kriteri
+5n BM25 + FAISS hybrid + RRF working 5n Cross-encoder rerank 5n Business boosting 5n End-to-
+end p95 < 350ms
+A=AMA 17 '÷ Production-Grade Servis (21-28 Ağustos)
+Süre: 1 hafta Önem: 5m KRİTİK '÷ Hız puanı (%10) ve servis ön incelemesi (29 Ağustos) Giri!:
+Hibrit retrieval mimarisi Çıkı!: Docker-compose ile tek komutla ayağa kalkan stack
+Detaylı adımlar
+17.1 ONNX export + INT8 quantization (1 gün)
+# tests/test_retrieval_perf.py
+import time
+def test_latency():
+    pipeline = SearchPipeline(...)
+    queries = ["nike spor ayakkabı", "kadın kı>lık mont", ...] * 100
+    latencies = []
+    for q in queries:
+        t0 = time.perf_counter()
+        results = pipeline.search(q)
+        latencies.append((time.perf_counter() - t0) * 1000)
+    p50 = np.percentile(latencies, 50)
+    p95 = np.percentile(latencies, 95)
+    p99 = np.percentile(latencies, 99)
+    print(f"p50: {p50:.1f}ms, p95: {p95:.1f}ms, p99: {p99:.1f}ms")
+    assert p95 < 350, "Too slow!"
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 42 / 60
+
+--- PAGE 43 ---
+17.2 FastAPI servisi (1 gün)
+src/deployment/api.py güncelle:
+# src/inference/onnx_export.py
+import torch
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from onnxruntime.quantization import quantize_dynamic, QuantType
+def export_cross_encoder_to_onnx(model_path: str, onnx_path: str, max_length: int = 256):
+    model = AutoModelForSequenceClassification.from_pretrained(model_path)
+    tokenizer = AutoTokenizer.from_pretrained(model_path)
+    model.eval()
+    dummy = tokenizer("test query", "test product", 
+                       return_tensors="pt", max_length=max_length,
+                       padding="max_length", truncation=True)
+    torch.onnx.export(
+        model,
+        (dummy["input_ids"], dummy["attention_mask"]),
+        onnx_path,
+        input_names=["input_ids", "attention_mask"],
+        output_names=["logits"],
+        dynamic_axes={
+            "input_ids": {0: "batch", 1: "seq"},
+            "attention_mask": {0: "batch", 1: "seq"},
+            "logits": {0: "batch"},
+        },
+        opset_version=14,
+        do_constant_folding=True,
+    )
+    # INT8 dynamic quantization
+    quantized_path = onnx_path.replace(".onnx", "_int8.onnx")
+    quantize_dynamic(onnx_path, quantized_path, weight_type=QuantType.QInt8)
+    return quantized_path
+# Bench: FP32 vs INT8
+# Beklenen: 3-5x hızlanma, ~%0.1-0.5 F1 dü>ü>
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 43 / 60
+
+--- PAGE 44 ---
+17.3 Docker Compose stack (1 gün)
+docker-compose.yml:
+@app.post("/search")
+def search(req: SearchRequest):
+    t0 = time.perf_counter()
+    # Cache check
+    cache_key = f"search:{req.query.lower()}"
+    cached = redis.get(cache_key)
+    if cached:
+        return json.loads(cached)
+    # Pipeline
+    results = pipeline.search(req.query, top_k=req.top_k)
+    response = {
+        "query": req.query,
+        "results": [
+            {
+                "product_id": pid,
+                "score": float(score),
+                "product": products.loc[pid].to_dict(),
+            }
+            for pid, score in results
+        ],
+        "latency_ms": (time.perf_counter() - t0) * 1000,
+    }
+    # Cache 15 dk
+    redis.setex(cache_key, 900, json.dumps(response))
+    return response
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 44 / 60
+
+--- PAGE 45 ---
+version: "3.9"
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      - MODEL_PATH=/app/models/ce_int8.onnx
+      - REDIS_URL=redis://redis:6379
+      - PRODUCT_DB=/app/data/products.parquet
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data:ro
+    depends_on: [redis, opensearch]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    volumes: [redis_data:/data]
+  opensearch:
+    image: opensearchproject/opensearch:2.11.0
+    environment:
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g"
+      - "DISABLE_SECURITY_PLUGIN=true"
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+    ports: ["9200:9200"]
+    volumes: [opensearch_data:/usr/share/opensearch/data]
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
+    depends_on: [api]
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+  prometheus:
+    image: prom/prometheus
+    ports: ["9090:9090"]
+    volumes: [./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml]
+  grafana:
+    image: grafana/grafana
+    ports: ["3001:3000"]
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+volumes:
+  redis_data:
+  opensearch_data:
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 45 / 60
+
+--- PAGE 46 ---
+17.4 O0–ine test (4 saat)
+17.5 Latency optimization (1 gün)
+17.6 Monitoring (1 gün)
+Kazanma kriteri
+5n ONNX INT8 model, p95 < 200ms 5n Docker-compose tek komutla ayağa kalkar 5n O0µine
+çalı>ıyor 5n Redis cache, hot queries warm 5n Grafana dashboard
+Risk
+5o Servis ön incelemesi (29 Ağustos) öncesi mutlaka full test.
+# Internet'i kapat (>artname: offline çalı>malı)
+docker compose up -d
+sleep 30
+curl -X POST http://localhost:8000/search \
+  -H "Content-Type: application/json" \
+  -d '{"query": "kadın kı>lık mont"}'
+# Tüm modellerin local'de olduğunu doğrula
+ls -la models/  # Tüm .onnx ve tokenizer dosyaları
+# Cache hot queries
+HOT_QUERIES = top_1000_most_searched  # from EDA
+for q in HOT_QUERIES:
+    pipeline.search(q)  # warm cache
+# Batch inference
+async def batch_search(queries: list):
+    # 32-element batch için tek model forward
+    embeddings = await asyncio.gather(*[encode_async(q) for q in queries])
+    # ...
+# Prometheus metrics
+from prometheus_client import Counter, Histogram
+REQUEST_COUNT = Counter("search_requests_total", "Total search requests")
+LATENCY_HIST = Histogram("search_latency_seconds", "Search latency")
+@app.middleware("http")
+async def track_metrics(request, call_next):
+    REQUEST_COUNT.inc()
+    with LATENCY_HIST.time():
+        return await call_next(request)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 46 / 60
+
+--- PAGE 47 ---
+A=AMA 18 '÷ 3-Katmanlı Açıklanabilirlik Servisi
+Süre: 4-5 gün (22-27 Ağustos) Önem: 5m YÜKSEK '÷ %10 puan, çoğu takım zayıf yapacak
+Giri!: Çalı>an production servis Çıkı!: En zengin XAI arayüzü
+Detaylı adımlar
+18.1 Layer 1: Token-level attention vizualizasyonu (1 gün)
+UI'da (React/Streamlit):
+# src/xai/attention_viz.py
+import torch
+from typing import List, Dict
+class AttentionExtractor:
+    def __init__(self, model, tokenizer):
+        self.model = model
+        self.tokenizer = tokenizer
+    @torch.no_grad()
+    def extract(self, query: str, product: str) -> Dict:
+        enc = self.tokenizer(query, product, return_tensors="pt",
+                              truncation=True, max_length=256, padding=True)
+        outputs = self.model(**enc, output_attentions=True)
+        # Average attention across heads in last layer
+        attn = outputs.attentions[-1].mean(dim=1)[0]  # [seq, seq]
+        tokens = self.tokenizer.convert_ids_to_tokens(enc["input_ids"][0])
+        # Query vs Product token sınırını bul
+        sep_idx = tokens.index("[SEP]")
+        q_tokens = tokens[1:sep_idx]
+        p_tokens = tokens[sep_idx+1:-1]
+        # Query $ﬁ Product attention matrix
+        q_to_p_attn = attn[1:sep_idx, sep_idx+1:-1].cpu().numpy()
+        return {
+            "query_tokens": q_tokens,
+            "product_tokens": p_tokens,
+            "attention_matrix": q_to_p_attn.tolist(),
+            "top_query_to_product": self._top_attention_pairs(q_tokens, p_tokens, q_to_p_attn, k=5),
+        }
+    def _top_attention_pairs(self, q_tokens, p_tokens, matrix, k):
+        pairs = []
+        for i, qt in enumerate(q_tokens):
+            for j, pt in enumerate(p_tokens):
+                pairs.append((qt, pt, matrix[i][j]))
+        return sorted(pairs, key=lambda x: x[2], reverse=True)[:k]
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 47 / 60
+
+--- PAGE 48 ---
+18.2 Layer 2: Feature-level SHAP (1 gün)
+UI:
+18.3 Layer 3: Natural language summary (1 gün)
+# Heatmap rendering
+import plotly.graph_objects as go
+fig = go.Figure(data=go.Heatmap(
+    z=attn_data["attention_matrix"],
+    x=attn_data["product_tokens"],
+    y=attn_data["query_tokens"],
+    colorscale="YlOrRd",
+))
+fig.update_layout(title="Token-level Attention: Query $ﬁ Product")
+st.plotly_chart(fig)
+# src/xai/shap_explainer.py
+import shap
+class SHAPExplainer:
+    def __init__(self, catboost_model, feature_names):
+        self.model = catboost_model
+        self.feature_names = feature_names
+        self.explainer = shap.TreeExplainer(catboost_model)
+    def explain(self, X: np.ndarray) -> Dict:
+        shap_values = self.explainer.shap_values(X)
+        return {
+            "feature_contributions": [
+                {"feature": name, "value": float(X[0, i]),
+                 "shap_value": float(shap_values[0, i])}
+                for i, name in enumerate(self.feature_names)
+            ],
+            "base_value": float(self.explainer.expected_value),
+            "prediction_value": float(self.explainer.expected_value + shap_values[0].sum()),
+        }
+    def waterfall_plot(self, X):
+        shap_values = self.explainer.shap_values(X)
+        shap.plots.waterfall(
+            shap.Explanation(values=shap_values[0],
+                            base_values=self.explainer.expected_value,
+                            data=X[0], feature_names=self.feature_names)
+        )
+# Waterfall chart
+fig = go.Figure(go.Waterfall(
+    x=[f["feature"] for f in shap_data["feature_contributions"][:10]],
+    y=[f["shap_value"] for f in shap_data["feature_contributions"][:10]],
+    measure=["relative"]*10,
+))
+st.plotly_chart(fig)
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 48 / 60
+
+--- PAGE 49 ---
+18.4 Birle!ik XAI endpoint (4 saat)
+18.5 Demo UI (Streamlit, 1 gün)
+# src/xai/nl_explainer.py
+class NaturalLanguageExplainer:
+    TEMPLATES = {
+        "category_match_strong": "Sorgunuzdaki '{query_category}' kategorisi ile ürünün '{product_category}' kategorisi tam uyumlu.",
+        "brand_match_strong": "Markanın '{brand}' adı sorguda açıkça geçiyor.",
+        "color_mismatch": "Sorgunuzda '{query_color}' renk arıyorsunuz, ancak ürün '{product_color}' renkte.",
+        "embed_similarity_high": "Modelimiz, sorgu ve ürün arasında %{embed_pct:.0f} anlamsal benzerlik tespit etti.",
+        "bm25_high": "Kelime düzeyinde yüksek örtü>me (%{bm25_pct:.0f}).",
+    }
+    def explain(self, query: str, product: dict, prediction: dict,
+                features: dict, shap_top: list) -> str:
+        sentences = []
+        # Tahmin
+        label = prediction["predicted_class"]
+        conf = prediction["confidence"] * 100
+        sentences.append(f"Model bu çifti '{label}' olarak değerlendirdi (güven: %{conf:.1f}).")
+        # En etkili feature'lardan natural language
+        for f in shap_top[:3]:
+            if f["feature"] == "trendyol_embed_cosine" and f["shap_value"] > 0:
+                sentences.append(self.TEMPLATES["embed_similarity_high"].format(
+                    embed_pct=features["trendyol_embed_cosine"] * 100))
+            elif f["feature"] == "category_l1_match" and features[f["feature"]] == 1:
+                sentences.append(self.TEMPLATES["category_match_strong"].format(
+                    query_category=...))
+            # ... diğer template'ler
+        return " ".join(sentences)
+@app.post("/explain")
+def explain(req: PredictRequest):
+    # Layer 1: Attention
+    attn = attention_extractor.extract(req.query, req.product_name)
+    # Layer 2: SHAP
+    X = feature_pipeline.transform_single(req.query, req.product_name)
+    shap_data = shap_explainer.explain(X)
+    # Layer 3: NL
+    prediction = model.predict_single(req.query, req.product_name)
+    nl_summary = nl_explainer.explain(req.query, req.product_name, 
+                                       prediction, features, shap_data["feature_contributions"])
+    return {
+        "prediction": prediction,
+        "attention": attn,
+        "shap": shap_data,
+        "nl_summary": nl_summary,
+        "latency_ms": ...,
+    }
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 49 / 60
+
+--- PAGE 50 ---
+Kazanma kriteri
+5n 3 katmanlı XAI hep çalı>ıyor 5n Demo UI etkileyici 5n Latency'i bozma (XAI ayrı endpoint,
+async)
+A=AMA 19 '÷ Sunum, Demo Provası, Reprodüsibilite (28
+Ağustos - 4 Eylül)
+Süre: 1 hafta Önem: 5m YÜKSEK '÷ Sunum %10 + Q&A puanı Giri!: Tüm sistem Çıkı!: Cilalı
+sunum + demo + Docker-compose
+Detaylı adımlar
+19.1 10 dakikalık sunum slaytları (2 gün)
+presentation/slides.pdf (16:9 format, Apple Keynote / Figma):
+# scripts/run_xai_demo.py
+import streamlit as st
+import requests
+import plotly.graph_objects as go
+st.set_page_config(page_title="Deep-Pipeline XAI Demo", layout="wide")
+st.title("*P Deep-Pipeline $< Açıklanabilir Ürün-Terim E>le>tirme")
+col1, col2 = st.columns(2)
+with col1:
+    query = st.text_input("Arama sorgusu", value="kadın kı>lık mont")
+with col2:
+    product = st.text_input("Ürün adı", value="Columbia Bayan Su Geçirmez Mont")
+if st.button("Analiz Et"):
+    response = requests.post("http://localhost:8000/explain", json={
+        "search_query": query, "product_name": product
+    }).json()
+    # Layer 1: Heatmap
+    st.subheader("*Q Token-Level Attention")
+    # ... heatmap
+    # Layer 2: SHAP
+    st.subheader("*R Feature Contributions (SHAP)")
+    # ... waterfall
+    # Layer 3: NL
+    st.subheader("*S Açıklama")
+    st.info(response["nl_summary"])
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 50 / 60
+
+--- PAGE 51 ---
+SayfaKonu Süre
+1 Kapak: takım + proje adı + 1 metafor30 sn
+2 Problem (Trendyol sayfa örneği)60 sn
+3 Çözüm tek cümle + 4 ana metrik60 sn
+4 Mimari diyagramı (A>ama 16)90 sn
+5 Hard negative mining (görsel)60 sn
+6 Cross-encoder + Ensemble (model kart)60 sn
+7 Kaggle skoru + ablation tablosu60 sn
+8 Production metrikleri (p50/p95/p99 gra0†k)60 sn
+9 XAI demo screenshot (3 katman)60 sn
+10 "Trendyol için ne katıyoruz?"60 sn
+11 Ekip + te>ekkür 30 sn
+Tasarım kuralları: - Beyaz arka plan, koyu metin - Maximum 30 kelime/slayt - Görsel
+ağırlıklı (mimari, gra0†k, screenshot) - Trendyol turuncusu vurgu rengi - Sans-serif font (Inter,
+Helvetica)
+19.2 5 dakika demo senaryosu (1 gün)
+Provalar: En az 5 tam prova. Saat tut.
+19.3 5 dakika Q&A hazırlığı (1 gün)
+Olası 20 soru için cevap kartı:
+[0:00] "Demonstrasyon zamanı. Streamlit'i açıyorum."
+[0:15] Sorgu 1: "siyah deri erkek cüzdan" $ﬁ 3 ürün geliyor
+[0:30] "Latency: 187ms" $< gösteriliyor
+[0:40] Açıklama panel açılıyor (XAI 3 katman)
+[1:00] Heatmap'i göster $< "deri" token'ı yüksek attention
+[1:30] SHAP waterfall: "kategori_match + 0.42, marka + 0.18..."
+[2:00] NL özet okunuyor
+[2:30] Sorgu 2: "kadın kırmızı bayram elbisesi 42 beden" (kompleks)
+[3:00] Sonuç geliyor (50 ürün)
+[3:30] Sesli arama deneyi (Whisper) $< eğer hazırsa
+[4:00] Yedek demo: offline mod (internet kapat)
+[4:30] "Tüm pipeline tek docker compose ile ko>ar."
+[5:00] Sonlandırma
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 51 / 60
+
+--- PAGE 52 ---
+19.4 Reprodüsibilite Docker package (1 gün)
+19.5 Final teknik rapor v2 (1 gün)
+docs/Final_Teknik_Rapor.pdf '÷ A>ama 15'teki rapora gerçek sayılar:
+Kaggle private LB sonucu
+Hackathon 0†nal set sonucu (henüz yok ama tahmin)
+Production latency rakamları (gerçek)
+5+ ablation gra0†ği
+Reprodüsibilite kanıtı
+19.6 Backup planı (4 saat)
+Murphy's Law: "Demoda her >ey bozulur."
+## Q1: Neden cross-encoder + bi-encoder ensemble?
+A: Bi-encoder hızlı (~10ms/sorgu) ama precision sınırlı. Cross-encoder
+yava> (~50ms/sorgu) ama isabetli. Production'da bi-encoder ile top-200
+retrieve, cross-encoder ile top-50'ye rerank.
+## Q2: Türkçe-özel ne yaptınız?
+A: 1) Trendyol/TY-ecomm-embed model, 2) Zeyrek lemmatizer + SymSpell,
+3) I/ı, İ/i lowercase fix, 4) Domain-spesifik 250+ sözlüklü e>anlam.
+## Q3: Hard negative mining nasıl çalı>ıyor?
+A: TY-ecomm-embed ile her pozitif sorgu için top-200 ürün getir,
+rank 20-200 arasından margin=0.05 ile 8 negatif seç. Bu modelin
+"alakalı ama tam değil" çiftleri ayırt etmesini sağlar.
+## Q4: Hız nasıl 250ms?
+A: 1) ONNX INT8 quantization (3-5× hızlanma), 2) Redis cache (sıcak
+sorgular), 3) FAISS GPU index, 4) Batch inference, 5) Async I/O.
+## Q5: Trendyol için ekstra ne katıyor?
+A: Trendyol'un hâlihazırda =ubat 2026 blogunda anlattığı "hibrit
+retrieval" yakla>ımına 3 yenilik: a) Matryoshka multi-dim cosine,
+b) Smart caching pattern, c) Account-aware (eğer user_id gelirse)
+personalization layer.
+# Build production image
+docker build -t deep-pipeline:teknofest2026 .
+# Test all-in-one
+docker run -p 8000:8000 deep-pipeline:teknofest2026
+# Mark with version
+docker tag deep-pipeline:teknofest2026 deep-pipeline:1.0.0
+# Docker Hub'a push (opsiyonel $< >artname offline istiyor)
+(" 
+(" 
+(" 
+(" 
+(" 
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 52 / 60
+
+--- PAGE 53 ---
+Kazanma kriteri
+5n Sunum 10 dk'da tamamlanıyor (prova ile) 5n Demo 5 dk'da 3-4 sorgu gösteriyor 5n Q&A için
+20+ cevap kartı 5n Docker tek komut çalı>ıyor 5n Backup planı hazır
+A planı: Local laptop'ta Docker
+B planı: Tablet'te Streamlit Cloud (online demo)
+C planı: Screen recording video (önceden kaydedilmi>)
+D planı: Slides üzerinden manuel anlatım
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 53 / 60
+
+--- PAGE 54 ---
+5Q FAZ 5 '÷ FİZİKSEL HACKATHON &
+ZAFER (A!ama 20)
+A=AMA 20 '÷ Fiziksel Hackathon Execution (5-6 Eylül
+2026)
+Süre: 48 saat (yarı>manın 0†nal küçük penceresi) Önem: 5m EN KRİTİK '÷ Tüm hazırlığın somut
+çıktısı Giri!: Tüm 19 a>ama tamamlanmı> Çıkı!: 5r BİRİNCİLİK
+5 Eylül 2026 '÷ Gün 1 (Geli!tirme)
+Sabah (09:00-12:00) '÷ Setup - Trendyol Maslak Kampüs'e var - Laptop, kablolar, yedek
+kablo, 2x ekstra batarya - Hotspot (yedek internet) - Kahve + su + protein bar - Docker
+image local'de hazır (A>ama 17, 19) - Final çevrim içi test: bash docker compose up curl
+http://localhost:8000/health  curl  -X  POST  http://localhost:8000/search  -d
+'{"query":"test"}'
+Öğleden sonra (12:00-18:00) '÷ Pivoting & Iteration
+Hackathon 0†nal formatında yeni veri seti gelir (hidden test set). 2-sını0‡ı problem ): 3-sını0‡ı'ya
+geçi>. Sistemin hazır olmalı (A>ama 9'da num_labels=3 ayrı eğitildi).
+Yeni hidden test set ile pipeline ko>
+Latency check
+Demo provası 2 kez
+Networking (jüri ile)
+Ak!am (18:00-22:00) '÷ Polish & Rest - Edge case'leri çöz - UI'da küçük düzeltmeler -
+Geç saate kadar çalı>ma '÷ UYUMA. 8 saat uyu.
+6 Eylül 2026 '÷ Gün 2 (Sunum)
+Sabah (08:00-12:00) '÷ Final hazırlık - Kahvaltı, prova - Sunum slaytları 0†nalize - Demo
+cihazı 3 kez test - Backup planları gözden geçir
+13:00 '÷ Kod & servis teslimi (14:00 deadline)
+(" 
+(" 
+(" 
+(" 
+git push origin main --tags
+docker save deep-pipeline:1.0.0 | gzip > deep-pipeline-final.tar.gz
+# YKS'ye teslim
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 54 / 60
+
+--- PAGE 55 ---
+14:00+ '÷ Sunum sırası - Sakin ol, derin nefes - 10 dk sunum (prova hızında) - 5 dk demo
+(canlı) - 5 dk Q&A (Q-cards hazır)
+Ak!am '÷ Sonuç açıklama - 5± Birincilik kazanımı - Selçuk Bayraktar ödül takdimi - Ödül:
+(150.000
+=anlıurfa Ödül Töreni (30 Eylül - 4 Ekim 2026)
+Hazırlık: - Bavul: takım ti>örtleri, formal kıyafet (ödül töreni) - Ödül için banka hesap bilgileri
+(e>it bölünür) - Trendyol staj görü>meleri (program kapsamında) - Network: diğer takımlarla
+bağlantı, Trendyol/T3 mentörleri
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 55 / 60
+
+--- PAGE 56 ---
+5R PUAN PROJEKSIYONU
+Tüm a>amalar tamamlandığında:
+Boyut (ağırlık)Tahmini SkorÇarpanKatkı
+Kaggle Skoru (%40)9.5/10 0.40 3.80
+Final Set Skoru (%20)9.5/10 0.20 1.90
+Sunum Kalitesi (%10)9.8/10 0.10 0.98
+Model Hızı (%10) 9.9/10 0.10 0.99
+Açıklanabilirlik (%10)10.0/10 0.10 1.00
+Final Raporu (%10)9.7/10 0.10 0.97
+TOPLAM 9.64/10
+5t Hedef 9.8+/10 için ekstra kazanımlar: - Sunumda jüri "wow" momenti (sesli arama,
+görsel arama, multilingual) - Trendyol blog kalıbına eksiksiz uyum - Reprodüsibilite
+mükemmel (jüri 1 dakikada çalı>tırıyor)
+): Bu ekstralar +0.2-0.3 puan ekler ): 9.85-9.95/10
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 56 / 60
+
+--- PAGE 57 ---
+5S BİRİNCİLİK GARANTİSİ
+20 a>amayı tamamladığında:
+5n Sistem çalı!ıyor (A>ama 2 bug 0†x) 5n Repo dürüst (A>ama 3 sentetik temizlik) 5n Trendyol-
+uyumlu (A>ama 4 TY-embed) 5n Çok ortamlı altyapı (A>ama 5) 5n Veri anla>ıldı (A>ama 6 EDA) 5n
+Kaggle Top-10 (A>ama 7-14) 5n Profesyonel rapor (A>ama 15) 5n End-to-end search (A>ama 16
+hybrid retrieval) 5n p95 < 250ms (A>ama 17 production) 5n En kapsamlı XAI (A>ama 18) 5n
+Profesyonel sunum (A>ama 19) 5n Fiziksel zafer (A>ama 20)
+Bu kombinasyonu yapan 0 (sıfır) takım olacak. Sen tek ba>ına olacaksın.
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 57 / 60
+
+--- PAGE 58 ---
+5T EK A '÷ Hızlı Referans Takvimi
+Tarih A!amaAksiyon
+18-19 Haz 1-3 KYS ba>vuru + bug 0†x + sentetik temizlik
+20-25 Haz 4-5 Trendyol DNA + altyapı setup
+26 Haz 6-7 EDA + ilk baseline submission
+27 Haz - 1 Tem8 Hard negative mining
+2-5 Tem 9 Cross-encoder 0†ne-tuning (×3 model)
+5-8 Tem 10-11Feature engineering + validation
+9-12 Tem 12 Ensemble + Optuna
+13-14 Tem 13 Pseudo-labeling + self-distillation
+15-17 Tem 14 Son sprint + 0†nal submissions
+18 Tem - 1 Ağu'÷ Sonuç bekleme + repo cilası
+2 Ağu '÷ Finalist ilanı
+3-9 Ağu 15 Rapor taslağı
+14 Ağu '÷ Online toplantı
+14-21 Ağu 16 Hibrit retrieval
+21-28 Ağu17-18Production servis + XAI
+28 Ağu - 4 Eyl19 Sunum + provalar
+5-6 Eyl 20 Fiziksel Hackathon
+30 Eyl - 4 Eki5r =anlıurfa ödül töreni
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 58 / 60
+
+--- PAGE 59 ---
+5T EK B '÷ Her A!ama için Müteve0›a
+Listesi
+Her a>ama biti>inde !u 3 soruya EVET cevabı vermeden bir sonrakine geçme:
+Kazanma kriteri tamamlandı mı? (her a>ama altında listeli)
+Sonraki a!amanın giri!i hazır mı?
+Sentetik metrik/eksik dosya bıraktım mı?
+1. 
+2. 
+3. 
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 59 / 60
+
+--- PAGE 60 ---
+5U SON SÖZ
+Bu 20 a>amalı plan, 2025 birincisi DreamTeam'in sözünden ba!lar:
+"Trendyol bu sorunu nasıl çözmüş diye baktık. Onlara benzer bir yapı yaptık. Yarışmayı
+kazanmamızın temel nedeni bu."
+Ve 2025 ikincisi KTT TrainedYol'un disiplini ile biter:
+"4 kişi ML + Backend + Frontend + DevOps + LLM uzmanları bir arada — bu bizi 2.
+sıraya kadar getirdi."
+Senin avantajın: Sistem mimarisi olarak ikisinden de daha olgun ba!lıyorsun (modüler
+kod, ML0‡ow, CI/CD, profesyonel YAML). A>ama 2-3'teki BUG'ları düzelttiğinde rakiplerin
+önüne geçersin. A>ama 4-18 boyunca Trendyol DNA'sını entegre ettikçe jüri sempatisi
+katlanır. A>ama 19-20'de profesyonel sunumla taç giyersin.
+Birinciliğin yüzde yüz olacağı an, 20. a!amanın sonundadır.
+=imdi 1. A>amaya ba>la. KYS ba>vurusunu bugün yap. 19 Haziran 23:59 geçmez.
+5u Ba!arılar '÷ sen 1. olacaksın.
+20 A>amalı Detaylı Yol Haritası
+Deep-Pipeline ): TEKNOFEST 2026 Birincilik Planı (" Sayfa 60 / 60

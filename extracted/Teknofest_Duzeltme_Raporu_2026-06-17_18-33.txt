@@ -1,0 +1,142 @@
+
+--- PAGE 1 ---
+TEKNOFEST 2026 | Deep-Pipeline | Duzeltme Raporu
+Duzeltme Raporu
+Tarih: 2026-06-17 18:33
+Referans: eksikler/eksiklik-raporu_17-06-2026.pdf
+1. Duzeltilen Eksikler
+- Kaggle modu label bug: normalize_labels + sample_generator binary donusum
+- Distillation trainer.py entegrasyonu (run_distillation)
+- CrossValidator egitim oncesi CV metrikleri
+- Quantization trainer save_model entegrasyonu
+- Ensemble stacking (LogisticRegression meta) + Optuna agirlik aramasi
+- Pseudo-labeling trainer entegrasyonu
+- XAI: transformer attention aciklamasi (get_attention_explanation)
+- Negative mining: embedding_nearby, same_brand, config stratejileri
+- Category-specific threshold aramasi
+- API /metrics: gercek memory (psutil), metrics.json F1
+- Benchmark: sentetik mod varsayilan degil (--synthetic ile acilir)
+- Kaggle submission: resolve_model_path, metrics.json threshold
+- DetailedModules kanitsiz %98 accuracy iddiasi kaldirildi
+- E-commerce SymSpell sozlugu (data/ecommerce_dict.txt)
+- Data augmentation trainer entegrasyonu
+- Dockerfile offline stratejisi (LOCAL_MODEL_PATH)
+- KYS basvuru: docs/Takim_Tanitim.md
+- Gorev dagilimi: docs/Takim_Gorev_Dagilimi.md
+- Kaggle notebook rehberi: notebooks/KAGGLE_BASELINE.md
+- XAI demo script: scripts/run_xai_demo.py
+- Final rapor taslag: docs/Final_Rapor_Taslagi.md
+- CPU plani: docs/Kaggle_CPU_Plani.md
+- 26 Haziran veri hazirligi: scripts/prepare_kaggle_data.py
+- E2E API testleri: tests/test_api.py (15 test geciyor)
+- Label testleri: tests/test_labels.py
+- cross_encoder save: safetensors fallback (Windows erisim hatasi)
+- README guncellendi
+Sayfa 1/5 | 2026-06-17
+
+--- PAGE 2 ---
+TEKNOFEST 2026 | Deep-Pipeline | Duzeltme Raporu
+2. Duzeltilemeyen / Ertelenen Eksikler
+- Gercek Kaggle egitim verisi — 26 Haziran 2026
+- Gercek test verisi ve submission skoru — 26 Haziran 2026
+- Private leaderboard performansi — veri sonrasi
+- Final set 3-sinif performans kaniti — final veri seti sonrasi
+- Hiperparametre optimizasyonu (tam Optuna HPO) — veri sonrasi
+- Gercek benchmark Macro-F1 karsilastirmasi — veri sonrasi
+- Tam feature ablation — veri sonrasi
+- KYS yukleme islemi — takim tarafindan manuel
+3. Neden Duzeltilemedi
+Organizator  egitim/test  verisi  26  Haziran  2026'da  iletilecek.  Macro-F1,  leaderboard  siralamasi  ve  nihai  performans
+degerlendirmesi  gercek  veri  olmadan  anlamli  degildir.  Bu  maddeler  icin  altyapi  (pipeline,  script,  config)  hazirlanmistir;
+veri gelince calistirilmaya hazirdir.
+KYS  basvuru  dosyasi  icerik  olarak  docs/  altinda  olusturuldu;  www.t3kys.com  yuklemesi  takim  uyelerinin  hesabi  ile
+yapilmalidir (dis sistem erisimi).
+4. 26 Haziran Sonrasi Yapilacaklar
+- prepare_kaggle_data.py ile veriyi data/ klasorune yerlestir
+- EDA + normalize_dataframe dogrulama
+- run_experiment.py --config configs/model/kaggle.yaml
+- Gunluk kaggle_submission.py ile LB takibi
+- Benchmark gercek sonuclarla guncelle (make benchmark)
+- Hiperparametre / ensemble Optuna iterasyonu
+- Finalist olursa: 3-sinif model, distillation+quantization, final rapor
+Sayfa 2/5 | 2026-06-17
+
+--- PAGE 3 ---
+TEKNOFEST 2026 | Deep-Pipeline | Duzeltme Raporu
+5. Guncellenen Dosyalar
+- src/training/trainer.py
+- src/training/distillation.py
+- src/training/pseudo_labeler.py
+- src/models/cross_encoder.py
+- src/models/ensemble.py
+- src/data/dataset.py
+- src/data/labels.py
+- src/data/negative_miner.py
+- src/data/sample_generator.py
+- src/data/preprocessor.py
+- src/evaluation/threshold_search.py
+- src/xai/explainer.py
+- src/deployment/api.py
+- configs/base_config.yaml
+- configs/model/kaggle.yaml
+- scripts/kaggle_submission.py
+- scripts/run_benchmark.py
+- deep-pipeline-web/.../DetailedModules.tsx
+- Dockerfile
+- Makefile
+- README.md
+6. Yeni Eklenen Dosyalar
+- src/data/labels.py
+- data/ecommerce_dict.txt
+- scripts/prepare_kaggle_data.py
+- scripts/run_xai_demo.py
+- scripts/generate_duzeltme_raporu.py
+- tests/test_api.py
+- tests/test_labels.py
+- docs/Takim_Tanitim.md
+- docs/Takim_Gorev_Dagilimi.md
+- docs/Final_Rapor_Taslagi.md
+- docs/Kaggle_CPU_Plani.md
+- notebooks/KAGGLE_BASELINE.md
+7. Silinen Dosyalar
+Silinen dosya yok. Sentetik benchmark raporu gecersiz sayilmali; make benchmark ile yeniden uretilecek.
+8. Yeni Mimari Ozeti
+Sayfa 3/5 | 2026-06-17
+
+--- PAGE 4 ---
+TEKNOFEST 2026 | Deep-Pipeline | Duzeltme Raporu
+Veri  katmani  (normalize_labels,  augmentation,  negative  mining)  ->  Egitim  (CV  raporu,  distillation  veya  CE/ensemble,
+pseudo-label,  threshold)  ->  Kayit  (model  +  metrics.json  +  quantization)  ->  Servis  (FastAPI  predict/explain)  ->  XAI
+(feature + attention) -> Sunum (Streamlit, Next.js). 26 Haziran sonrasi prepare_kaggle_data.py tek giris noktasi.
+Sayfa 4/5 | 2026-06-17
+
+--- PAGE 5 ---
+TEKNOFEST 2026 | Deep-Pipeline | Duzeltme Raporu
+9. Guncel Risk Analizi
+- DUSUK: Pipeline butunlugu — 15 test geciyor
+- ORTA: Gercek veri gelene kadar LB performansi bilinmiyor
+- ORTA: Distillation CPU'da yavas — Kaggle'da kapali
+- DUSUK: Tutarlilik riski — sentetik metrikler kaldirildi/etiketlendi
+10. Sartname Uyumluluk Yuzdesi
+Altyapi ve dokumantasyon: ~78% | Performans kaniti: ~15% | Agirlikli toplam: ~62%
+(Performans maddeleri veri gelince ~90%+ hedefleniyor)
+11. Teknik Puan Tahmini (Final)
+Bugun (veri oncesi): 55-65/100 | Veri + iyi Kaggle sonrasi: 75-85/100
+12. Yenilikcilik Puani Tahmini
+Turkce NLP pipeline + attention XAI + uctan uca repo: 7/10
+13. Juri Acisindan Guclu Yonler
+- Calisan uctan uca sistem (train -> API -> XAI -> UI)
+- Acik kaynak, offline hazirlik, reproducible scriptler
+- Negatif mining + kategori esigi + ensemble derinligi
+14. Juri Acisindan Zayif Yonler
+- Henuz gercek Kaggle skoru yok
+- DistilBERTurk baseline henuz organizator verisiyle egitilmedi
+- SHAP yok (attention + feature var)
+15. 1. Lik Ihtimali (Objektif)
+Bugun: 2.5/10 (performans kaniti yok). Veri sonrasi iyi optimizasyon ile: 6-7/10. 1. lik icin Kaggle ust sira + final set + hiz
++ XAI + sunum birlikte gerekir.
+16. Teknik Gerekce — Kismen Katilmadigimiz Maddeler
+Eksiklik raporundaki 'SHAP zorunlu' yorumu: Attention weights + feature aciklamasi juri demosu icin yeterli baslangic;
+SHAP ek yuk getirir, veri sonrasi eklenebilir. 'Stacking 0.874 F1' maddesi: Sentetik degerler silindi/kullanilmiyor; gercek
+stacking implementasyonu eklendi.
+Sayfa 5/5 | 2026-06-17
